@@ -66,7 +66,7 @@
   function copyDoc(snap) { var o = {}, src = snap.data() || {}; Object.keys(src).forEach(function (k) { o[k] = src[k]; }); return o; }
   function media(src) { return S.gh ? S.gh.media(src) : src; }
   function coverSrc(p) { return media(MD.cover(p)); }
-  function postUrl(p, col) { if ((col || p._col) !== 'posts') return null; return S.gh ? 'journal-' + (p._id || p.slug) + '.html' : 'post.html#' + (p._id || p.slug); }
+  function postUrl(p, col) { if ((col || p._col) !== 'posts') return null; return S.gh ? MD.postPath({ canonical: p.canonical, date: p.date, slug: p._id || p.slug }) : 'post.html#' + (p._id || p.slug); }
   function filmPath(s) { var v = s && s.filmVideo; if (MD.isAsset(v)) return '/_blob/' + v; if (typeof v === 'string' && /^assets\/[A-Za-z0-9._\/-]+\.(mp4|webm)$/.test(v) && v.indexOf('..') < 0) return media(v); return null; }
   function bytes(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
 
@@ -378,7 +378,7 @@
       slug: e.slug, title: e.title, category: e.category, date: e.date, author: e.author, excerpt: e.excerpt, body: e.body,
       coverAsset: MD.isAsset(e.coverAsset) ? e.coverAsset : null, coverPath: MD.safeSrc(e.coverPath) ? e.coverPath : '', coverAlt: e.coverAlt,
       metaTitle: e.metaTitle, metaDescription: e.metaDescription, featured: !!e.featured, status: status,
-      canonical: (S.orig && S.orig.canonical) || null,
+      canonical: (S.orig && S.orig.canonical) || (status === 'published' ? 'https://avanzasports.com/' + MD.postPath({ date: e.date, slug: e.slug }) : null),
       createdAt: (S.orig && S.orig.createdAt) || now, updatedAt: now, updatedBy: (S.me && S.me.id) || null
     };
     S.busy = true; $('#ed-pub').disabled = $('#ed-draft').disabled = true;

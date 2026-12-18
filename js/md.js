@@ -9,6 +9,7 @@
     u = String(u || '').trim();
     if (/^https:\/\/[^\s"'<>]+$/i.test(u) || /^mailto:[^\s"'<>]+$/i.test(u)) return u;
     if (/^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/i.test(u)) return u; // pages of this site
+    if (/^\/[a-z0-9\/_-]*$/i.test(u)) return u.slice(1) || './';
     return null;
   }
   function safeSrc(u) {
@@ -89,10 +90,16 @@
     return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
   }
   function validSlug(s) { return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s || '') && s.length <= 80; }
+  function postPath(p) {
+    var c = (p && p.canonical) || '';
+    if (/^https:\/\/avanzasports\.com\/[a-z0-9\/_-]+$/i.test(c)) return c.replace(/^https:\/\/avanzasports\.com\//i, '');
+    var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec((p && p.date) || '');
+    return d ? d[1] + '/' + d[2] + '/' + d[3] + '/' + p.slug + '/' : 'journals/';
+  }
   function sortPosts(list) {
     return list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.updatedAt || '').localeCompare(a.updatedAt || ''); });
   }
 
   w.AvzMD = { render: render, plain: plain, words: words, readMins: readMins, fmtDate: fmtDate, slugify: slugify, validSlug: validSlug,
-              safeSrc: safeSrc, safeHref: safeHref, isAsset: isAsset, cover: cover, sortPosts: sortPosts };
+              safeSrc: safeSrc, safeHref: safeHref, isAsset: isAsset, cover: cover, sortPosts: sortPosts, postPath: postPath };
 })(window);

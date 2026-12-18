@@ -24,7 +24,7 @@ def get(url, binary=False):
                 return data if binary else data.decode("utf-8", "replace")
         except Exception as e:
             print("retry", url, e); time.sleep(2 + i * 3)
-    raise SystemExit("failed: " + url)
+    raise IOError("failed: " + url)
 
 def brand(s):
     s = re.sub(r"\s+by\s+Movistar", "", s)
@@ -129,7 +129,7 @@ def main():
             try:
                 m = json.loads(get(SRC + f"/wp-json/wp/v2/media/{p['featured_media']}?_fields=source_url,alt_text"))
                 cover = save_img(m["source_url"], f"{slug}-cover"); alt = m.get("alt_text") or ""
-            except SystemExit: alt = ""
+            except Exception: alt = ""
         else: alt = ""
         conv = MD(cb); conv.feed(p["content"]["rendered"]); body = conv.result()
         title = brand(unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"]))).strip()

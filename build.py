@@ -32,7 +32,7 @@ PAGES = {
     "index.html": "/", "about.html": "/about-us/", "projects.html": "/portfolio/",
     "real-madrid-foundation.html": "/real-madrid-foundation/", "rafa-nadal-academy.html": "/rafa-nadal-academy/",
     "padel-camps.html": "/padel-camps/", "avanza-talent.html": "/avanza-talent/", "avanza-tennis-club.html": "/avanza-tennis-club/",
-    "football-tournaments.html": "/football-tournaments/", "blog.html": "/blog/", "contact.html": "/contact/", "facts.html": "/facts/",
+    "football-tournaments.html": "/football-tournaments/", "blog.html": "/journals/", "contact.html": "/contact/", "facts.html": "/facts/",
 }
 PROJECT_PAGES = {"real-madrid-foundation.html", "rafa-nadal-academy.html", "padel-camps.html", "avanza-talent.html", "avanza-tennis-club.html", "football-tournaments.html"}
 
@@ -41,6 +41,7 @@ PROJECT_PAGES = {"real-madrid-foundation.html", "rafa-nadal-academy.html", "pade
 def _safe_href(u):
     u = u.strip()
     if re.match(r"^https://[^\s\"'<>]+$", u, re.I) or re.match(r"^mailto:[^\s\"'<>]+$", u, re.I) or re.match(r"^[a-z0-9-]+\.html(#[a-z0-9-]*)?$", u, re.I): return u
+    if re.match(r"^/[a-z0-9/_-]*$", u, re.I): return u[1:] or "./"
     return None
 def _safe_src(u):
     u = u.strip()
@@ -88,7 +89,33 @@ def md_words(src): return len(re.sub(r"[#>*_`\[\]()!]", " ", re.sub(r"\]\([^)]*\
 
 TEMPLATES = {"post.html": "/blog/", "admin.html": "/admin/"}
 JPAGES = {}
-def url(f): return SITE + (PAGES.get(f) or TEMPLATES.get(f) or JPAGES[f])
+def path_of(f): return PAGES.get(f) or TEMPLATES.get(f) or JPAGES.get(f) or XPAGES[f]
+def url(f): return SITE + path_of(f)
+XPAGES = {}   # extra generated pages (legal, legacy FAQ, landing pages) registered at build time
+BASE = (SITECFG.get("basePath") or ("/" if SITECFG.get("domain") else "/avanzasports-web/")) if WEB else ""
+def out_file(f):
+    if not WEB: return f
+    p = path_of(f).strip("/")
+    return (p + "/index.html") if p else "index.html"
+def rel(f):
+    p = path_of(f).lstrip("/")
+    return p or "./"
+_LINK = re.compile(r'href="([a-z0-9-]+\.html)(#[^"]*)?"')
+def localize(doc, f):
+    """Web build: every page lives at its clean URL (same paths as the WordPress site) and resolves assets from <base>."""
+    if not WEB: return doc
+    doc = doc.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{BASE}">', 1)
+    def sub(m):
+        t, frag = m.group(1), m.group(2) or ""
+        try: return f'href="{rel(t)}{frag}"'
+        except KeyError: return m.group(0)
+    doc = _LINK.sub(sub, doc)
+    me = rel(f) if f else ""
+    doc = re.sub(r'href="(#[A-Za-z][^"]*)"', lambda m: f'href="{me}{m.group(1)}"', doc)
+    return doc
+def write_page(f, doc):
+    fp = os.path.join(OUT, out_file(f)); os.makedirs(os.path.dirname(fp) or OUT, exist_ok=True)
+    with open(fp, "w") as fh: fh.write(localize(doc, f))
 def esc(s): return html.escape(s, quote=True)
 
 _dims = {}
@@ -235,7 +262,7 @@ def page(f, title, desc, body, graph, loader=False, og_img="og-image.jpg", prelo
 <script src="site.js" defer></script>
 </body>
 </html>'''
-    with open(os.path.join(OUT, f), "w") as fh: fh.write(doc)
+    write_page(f, doc)
 
 # ------------------------------------------------------------------ components
 def crumbs_html(items):
@@ -303,7 +330,7 @@ def fmt_date(iso):
 def post_cards(posts):
     return "".join(f'''<article class="rv"><a class="post" href="{post_href(p)}" data-cursor="Read"><figure>{img(cover(p), p.get("coverAlt", ""))}</figure><div class="meta"><span>{esc(p["category"])}</span><time datetime="{p["date"]}">{fmt_date(p["date"])}</time></div><h3>{esc(p["title"])}</h3></a></article>''' for p in posts)
 def blog_ld(posts):
-    return [{"@type": "BlogPosting", "headline": p["title"], "description": p.get("excerpt", ""), "url": p.get("canonical") or (SITE + "/blog/" + p["slug"] + "/"), "datePublished": p["date"], "image": SITE + "/assets/" + cover(p),
+    return [{"@type": "BlogPosting", "headline": p["title"], "description": p.get("excerpt", ""), "url": SITE + post_path(p), "datePublished": p["date"], "image": SITE + "/assets/" + cover(p),
              "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "articleSection": p["category"], "wordCount": len(re.sub(r"[#>*_\[\]()!-]", " ", p.get("body", "")).split())} for p in posts]
 def seed_json(posts):
     keep = ("slug", "title", "category", "date", "author", "coverPath", "coverAlt", "excerpt", "body", "metaTitle", "metaDescription", "canonical", "featured")
@@ -901,14 +928,15 @@ post_page = f'''<div class="art-draft" hidden>Draft preview &middot; only editor
 </div></section>
 {cta()}
 <script type="application/json" id="journal-seed">{seed_json(POSTS)}</script>'''
-page("post.html", "Journal | Avanza Sports", "Stories, launches and behind-the-scenes from Avanza Sports camps, experiences and team.",
+if not WEB: page("post.html", "Journal | Avanza Sports", "Stories, launches and behind-the-scenes from Avanza Sports camps, experiences and team.",
      post_page, [crumbs_ld([("Home", "index.html"), ("Journal", "blog.html")], "post.html")], robots="noindex, follow", md=True)
 
 
 # ------------------------------------------------------------------ pre-rendered stories (web build: one crawlable page per published post)
 def post_path(p):
     c = p.get("canonical") or ""
-    return c[len(SITE):] if c.startswith(SITE + "/") else "/blog/" + p["slug"] + "/"
+    if c.startswith(SITE + "/"): return c[len(SITE):]
+    y, m, d = p["date"].split("-"); return f"/{y}/{m}/{d}/{p['slug']}/"
 if WEB:
     for p in POSTS:
         f = f"journal-{p['slug']}.html"; JPAGES[f] = post_path(p)
@@ -1137,7 +1165,7 @@ admin = f'''<!DOCTYPE html>
 <script src="admin.js" defer></script>
 </body>
 </html>'''
-open(os.path.join(OUT, "admin.html"), "w").write(admin)
+write_page("admin.html", admin)
 
 # ================================================================== crawl files (robots, sitemap, llms)
 robots = f"""# Avanza Sports — crawlers welcome (search + AI answer engines)

@@ -1,0 +1,1232 @@
+{
+ "checked": "2026-12-18",
+ "sources": {
+  "rmf": "https://rmfclinicsusa.com/dates-and-locations",
+  "rna": "https://rafanadalacademycampusa.com/dates-and-locations"
+ },
+ "rmf": {
+  "register": "https://rmfclinicsusa.com/register-now",
+  "ages": "5–17",
+  "price": 599,
+  "camps": [
+   {
+    "city": "Albuquerque",
+    "state": "NM",
+    "venue": "Kraemer Fields",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-albuquerque",
+    "season": "summer"
+   },
+   {
+    "city": "Anchorage",
+    "state": "AK",
+    "venue": "",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-alaska",
+    "season": "summer"
+   },
+   {
+    "city": "Asheville",
+    "state": "NC",
+    "venue": "UNC Asheville Athletic Field",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Asheville",
+    "season": "summer"
+   },
+   {
+    "city": "Baltimore",
+    "state": "MD",
+    "venue": "The Boys' Latin School of Maryland",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-baltimore",
+    "season": "summer"
+   },
+   {
+    "city": "Bayamón",
+    "state": "PR",
+    "venue": "Bayamón Soccer Complex",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-puerto-rico",
+    "season": "summer"
+   },
+   {
+    "city": "Bellevue",
+    "state": "WA",
+    "venue": "",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Bellevue",
+    "season": "summer"
+   },
+   {
+    "city": "Bellingham",
+    "state": "WA",
+    "venue": "Phillips 66 Soccer Park",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-bellingham",
+    "season": "summer"
+   },
+   {
+    "city": "Bend",
+    "state": "OR",
+    "venue": "",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Bend",
+    "season": "summer"
+   },
+   {
+    "city": "Billings",
+    "state": "MT",
+    "venue": "Amend Park",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Billings",
+    "season": "summer"
+   },
+   {
+    "city": "Boise",
+    "state": "ID",
+    "venue": "Heroes Park",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-boise",
+    "season": "summer"
+   },
+   {
+    "city": "Carlsbad",
+    "state": "CA",
+    "venue": "Stagecoach Community Park",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-carlsbad-2026",
+    "season": "summer"
+   },
+   {
+    "city": "Charlotte",
+    "state": "NC",
+    "venue": "SportsPlex at Matthews",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-charlotte",
+    "season": "summer"
+   },
+   {
+    "city": "Columbia",
+    "state": "MO",
+    "venue": "Columbia Cosmopolitan Recreation Area (Cosmo Park)",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Columbia",
+    "season": "summer"
+   },
+   {
+    "city": "Detroit",
+    "state": "MI",
+    "venue": "Founders Sports Park",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-detroit",
+    "season": "summer"
+   },
+   {
+    "city": "Fargo",
+    "state": "ND",
+    "venue": "Pepsi Soccer Complex",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-fargo-2026",
+    "season": "summer"
+   },
+   {
+    "city": "Fayetteville",
+    "state": "NC",
+    "venue": "Arnette Park",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-fayetteville-2025",
+    "season": "summer"
+   },
+   {
+    "city": "Fresno",
+    "state": "CA",
+    "venue": "Granite Park Sports Complex",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-fresno",
+    "season": "summer"
+   },
+   {
+    "city": "Grand Rapids",
+    "state": "MI",
+    "venue": "MSA Fieldhouse",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-grandrapids-2026",
+    "season": "summer"
+   },
+   {
+    "city": "Greensboro",
+    "state": "NC",
+    "venue": "Bryan Park Soccer Complex",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-greensboro",
+    "season": "summer"
+   },
+   {
+    "city": "Kansas City",
+    "state": "MO",
+    "venue": "Paragon Star Sports Complex",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-kansas-city",
+    "season": "summer"
+   },
+   {
+    "city": "Knoxville",
+    "state": "TN",
+    "venue": "Mayor Bob Leonard Park",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-knoxville",
+    "season": "summer"
+   },
+   {
+    "city": "Las Vegas",
+    "state": "NV",
+    "venue": "Las Vegas Sportspark",
+    "start": "2027-05-31",
+    "end": "2027-06-04",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-las-vegas",
+    "season": "summer"
+   },
+   {
+    "city": "Las Vegas",
+    "state": "NV",
+    "venue": "Las Vegas Sportspark",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-las-vegas",
+    "season": "summer"
+   },
+   {
+    "city": "Marysville",
+    "state": "WA",
+    "venue": "Strawberry Fields Athletic Complex",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Marysville",
+    "season": "summer"
+   },
+   {
+    "city": "Mayagüez",
+    "state": "PR",
+    "venue": "",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-mayaguez",
+    "season": "summer"
+   },
+   {
+    "city": "Memphis",
+    "state": "TN",
+    "venue": "St. Michael Church Soccer Fields",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-memphis",
+    "season": "summer"
+   },
+   {
+    "city": "Minneapolis",
+    "state": "MN",
+    "venue": "National Sports Center",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-minneapolis",
+    "season": "summer"
+   },
+   {
+    "city": "Modesto",
+    "state": "CA",
+    "venue": "Mary Grogan Community Park",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-modesto",
+    "season": "summer"
+   },
+   {
+    "city": "Nashville",
+    "state": "TN",
+    "venue": "Bethesda Sports Park Soccer Fields",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-nashville",
+    "season": "summer"
+   },
+   {
+    "city": "Palo Alto",
+    "state": "CA",
+    "venue": "Cubberley Community Center",
+    "start": "2026-12-27",
+    "end": "2026-12-31",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-palo-alto",
+    "season": "winter"
+   },
+   {
+    "city": "Palo Alto",
+    "state": "CA",
+    "venue": "Cubberley Community Center",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-palo-alto",
+    "season": "summer"
+   },
+   {
+    "city": "Philadelphia",
+    "state": "PA",
+    "venue": "Kohler Park Soccer Complex",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-philadelphia",
+    "season": "summer"
+   },
+   {
+    "city": "Phoenix",
+    "state": "AZ",
+    "venue": "Scottsdale Sport Complex",
+    "start": "2027-05-31",
+    "end": "2027-06-04",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-phoenix",
+    "season": "summer"
+   },
+   {
+    "city": "Pittsburgh",
+    "state": "PA",
+    "venue": "Schenley Oval Sportsplex",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-pittsburgh",
+    "season": "summer"
+   },
+   {
+    "city": "Ponce",
+    "state": "PR",
+    "venue": "Parque Emilio Fagot",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-ponce",
+    "season": "summer"
+   },
+   {
+    "city": "Portland",
+    "state": "OR",
+    "venue": "Eastside Timbers Sports Complex",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Portland",
+    "season": "summer"
+   },
+   {
+    "city": "Raleigh",
+    "state": "NC",
+    "venue": "Pleasant Park",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-raleigh",
+    "season": "summer"
+   },
+   {
+    "city": "Reno",
+    "state": "NV",
+    "venue": "Lazy 5 Regional Park",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-reno",
+    "season": "summer"
+   },
+   {
+    "city": "Rochester",
+    "state": "MN",
+    "venue": "Fuad Mansour Sports Complex",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-rochester-2026",
+    "season": "summer"
+   },
+   {
+    "city": "Sacramento",
+    "state": "CA",
+    "venue": "Davis Legacy Soccer Complex",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-sacramento",
+    "season": "summer"
+   },
+   {
+    "city": "Salt Lake City",
+    "state": "UT",
+    "venue": "Zion Banks Real Academy",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Salt-Lake-City",
+    "season": "summer"
+   },
+   {
+    "city": "San Diego",
+    "state": "CA",
+    "venue": "Maranatha Christian Schools",
+    "start": "2026-12-20",
+    "end": "2026-12-24",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-san-diego",
+    "season": "winter"
+   },
+   {
+    "city": "San Diego",
+    "state": "CA",
+    "venue": "4S Ranch Sports Park",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-san-diego",
+    "season": "summer"
+   },
+   {
+    "city": "San Francisco",
+    "state": "CA",
+    "venue": "Golden Gate Polo Field",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-san-francisco",
+    "season": "summer"
+   },
+   {
+    "city": "Santa Barbara",
+    "state": "CA",
+    "venue": "UC Santa Barbara",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-santa-barbara-2025",
+    "season": "summer"
+   },
+   {
+    "city": "Santa Cruz",
+    "state": "CA",
+    "venue": "Santa Cruz High School",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-santa-cruz-2025",
+    "season": "summer"
+   },
+   {
+    "city": "Seattle",
+    "state": "WA",
+    "venue": "Starfire Sports",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "hours": "9:00am–3:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-seattle",
+    "season": "summer"
+   },
+   {
+    "city": "St. Louis",
+    "state": "MO",
+    "venue": "The Grounds (Old SLYSA Complex)",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-st-louis",
+    "season": "summer"
+   },
+   {
+    "city": "Tucson",
+    "state": "AZ",
+    "venue": "Kino Sports Complex",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-tucson",
+    "season": "summer"
+   },
+   {
+    "city": "Washington, D.C.",
+    "state": "DC",
+    "venue": "The Fields at RFK Campus",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-washington-dc",
+    "season": "summer"
+   },
+   {
+    "city": "Wenatchee",
+    "state": "WA",
+    "venue": "Wenatchee Valley College",
+    "start": "2027-05-24",
+    "end": "2027-05-28",
+    "hours": "4:00pm–8:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-Wenatchee",
+    "season": "summer"
+   },
+   {
+    "city": "Wilmington",
+    "state": "NC",
+    "venue": "Cape Fear Academy Athletic Field",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "hours": "8:00am–2:00pm",
+    "url": "https://rmfclinicsusa.com/camps-in-wilmington",
+    "season": "summer"
+   }
+  ],
+  "locations": [
+   {
+    "city": "Albuquerque",
+    "state": "NM",
+    "url": "https://rmfclinicsusa.com/camps-in-albuquerque"
+   },
+   {
+    "city": "Anchorage",
+    "state": "AK",
+    "url": "https://rmfclinicsusa.com/camps-in-alaska"
+   },
+   {
+    "city": "Asheville",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-Asheville"
+   },
+   {
+    "city": "Bakersfield",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-bakersfield-2025"
+   },
+   {
+    "city": "Baltimore",
+    "state": "MD",
+    "url": "https://rmfclinicsusa.com/camps-in-baltimore"
+   },
+   {
+    "city": "Bayamón",
+    "state": "PR",
+    "url": "https://rmfclinicsusa.com/camps-in-puerto-rico"
+   },
+   {
+    "city": "Bellevue",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-Bellevue"
+   },
+   {
+    "city": "Bellingham",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-bellingham"
+   },
+   {
+    "city": "Bend",
+    "state": "OR",
+    "url": "https://rmfclinicsusa.com/camps-in-Bend"
+   },
+   {
+    "city": "Billings",
+    "state": "MT",
+    "url": "https://rmfclinicsusa.com/camps-in-Billings"
+   },
+   {
+    "city": "Boise",
+    "state": "ID",
+    "url": "https://rmfclinicsusa.com/camps-in-boise"
+   },
+   {
+    "city": "Carlsbad",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-carlsbad-2026"
+   },
+   {
+    "city": "Charlotte",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-charlotte"
+   },
+   {
+    "city": "Cheyenne",
+    "state": "WY",
+    "url": "https://rmfclinicsusa.com/camps-in-Cheyenne"
+   },
+   {
+    "city": "Columbia",
+    "state": "MO",
+    "url": "https://rmfclinicsusa.com/camps-in-Columbia"
+   },
+   {
+    "city": "Detroit",
+    "state": "MI",
+    "url": "https://rmfclinicsusa.com/camps-in-detroit"
+   },
+   {
+    "city": "Fargo",
+    "state": "ND",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-fargo-2026"
+   },
+   {
+    "city": "Fayetteville",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-fayetteville-2025"
+   },
+   {
+    "city": "Fresno",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-fresno"
+   },
+   {
+    "city": "Grand Rapids",
+    "state": "MI",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-grandrapids-2026"
+   },
+   {
+    "city": "Greensboro",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-greensboro"
+   },
+   {
+    "city": "Kansas City",
+    "state": "MO",
+    "url": "https://rmfclinicsusa.com/camps-in-kansas-city"
+   },
+   {
+    "city": "Knoxville",
+    "state": "TN",
+    "url": "https://rmfclinicsusa.com/camps-in-knoxville"
+   },
+   {
+    "city": "Las Vegas",
+    "state": "NV",
+    "url": "https://rmfclinicsusa.com/camps-in-las-vegas"
+   },
+   {
+    "city": "Marysville",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-Marysville"
+   },
+   {
+    "city": "Mayagüez",
+    "state": "PR",
+    "url": "https://rmfclinicsusa.com/camps-in-mayaguez"
+   },
+   {
+    "city": "Memphis",
+    "state": "TN",
+    "url": "https://rmfclinicsusa.com/camps-in-memphis"
+   },
+   {
+    "city": "Minneapolis",
+    "state": "MN",
+    "url": "https://rmfclinicsusa.com/camps-in-minneapolis"
+   },
+   {
+    "city": "Modesto",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-modesto"
+   },
+   {
+    "city": "Nashville",
+    "state": "TN",
+    "url": "https://rmfclinicsusa.com/camps-in-nashville"
+   },
+   {
+    "city": "Palo Alto",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-palo-alto"
+   },
+   {
+    "city": "Philadelphia",
+    "state": "PA",
+    "url": "https://rmfclinicsusa.com/camps-in-philadelphia"
+   },
+   {
+    "city": "Phoenix",
+    "state": "AZ",
+    "url": "https://rmfclinicsusa.com/camps-in-phoenix"
+   },
+   {
+    "city": "Pittsburgh",
+    "state": "PA",
+    "url": "https://rmfclinicsusa.com/camps-in-pittsburgh"
+   },
+   {
+    "city": "Ponce",
+    "state": "PR",
+    "url": "https://rmfclinicsusa.com/camps-in-ponce"
+   },
+   {
+    "city": "Portland",
+    "state": "OR",
+    "url": "https://rmfclinicsusa.com/camps-in-Portland"
+   },
+   {
+    "city": "Raleigh",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-raleigh"
+   },
+   {
+    "city": "Reno",
+    "state": "NV",
+    "url": "https://rmfclinicsusa.com/camps-in-reno"
+   },
+   {
+    "city": "Rochester",
+    "state": "MN",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-rochester-2026"
+   },
+   {
+    "city": "Sacramento",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-sacramento"
+   },
+   {
+    "city": "Salem",
+    "state": "OR",
+    "url": "https://rmfclinicsusa.com/camps-in-salem"
+   },
+   {
+    "city": "Salt Lake City",
+    "state": "UT",
+    "url": "https://rmfclinicsusa.com/camps-in-Salt-Lake-City"
+   },
+   {
+    "city": "San Diego",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-san-diego"
+   },
+   {
+    "city": "San Francisco",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-san-francisco"
+   },
+   {
+    "city": "Santa Barbara",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-santa-barbara-2025"
+   },
+   {
+    "city": "Santa Cruz",
+    "state": "CA",
+    "url": "https://rmfclinicsusa.com/camps-in-soccer-summer-camp-santa-cruz-2025"
+   },
+   {
+    "city": "Seattle",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-seattle"
+   },
+   {
+    "city": "Springfield",
+    "state": "MO",
+    "url": "https://rmfclinicsusa.com/camps-in-springfield"
+   },
+   {
+    "city": "St. Louis",
+    "state": "MO",
+    "url": "https://rmfclinicsusa.com/camps-in-st-louis"
+   },
+   {
+    "city": "Tucson",
+    "state": "AZ",
+    "url": "https://rmfclinicsusa.com/camps-in-tucson"
+   },
+   {
+    "city": "Washington, D.C.",
+    "state": "DC",
+    "url": "https://rmfclinicsusa.com/camps-in-washington-dc"
+   },
+   {
+    "city": "Wenatchee",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-Wenatchee"
+   },
+   {
+    "city": "Wichita",
+    "state": "KS",
+    "url": "https://rmfclinicsusa.com/camps-in-wichita"
+   },
+   {
+    "city": "Wilmington",
+    "state": "NC",
+    "url": "https://rmfclinicsusa.com/camps-in-wilmington"
+   },
+   {
+    "city": "Yakima",
+    "state": "WA",
+    "url": "https://rmfclinicsusa.com/camps-in-Yakima"
+   }
+  ]
+ },
+ "rna": {
+  "register": "https://rafanadalacademycampusa.com/register-now",
+  "ages": "8–17",
+  "camps": [
+   {
+    "city": "Atlanta",
+    "state": "GA",
+    "venue": "Hudlow Tennis Center",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "url": "https://rafanadalacademycampusa.com/camps-in-atlanta",
+    "season": "summer"
+   },
+   {
+    "city": "Austin",
+    "state": "TX",
+    "venue": "Southwestern University",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "url": "https://rafanadalacademycampusa.com/camps-in-austin",
+    "season": "summer"
+   },
+   {
+    "city": "Charlotte",
+    "state": "NC",
+    "venue": "Pickleball Charlotte – Sharon Lakes",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://rafanadalacademycampusa.com/camps-in-charlotte",
+    "season": "summer"
+   },
+   {
+    "city": "Chicago (Oak Brook)",
+    "state": "IL",
+    "venue": "Oak Brook Tennis Center",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "url": "https://rafanadalacademycampusa.com/camps-in-chigago",
+    "season": "summer"
+   },
+   {
+    "city": "Chicago (Naperville)",
+    "state": "IL",
+    "venue": "The Naperville Tennis Club",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Chicago-II",
+    "season": "summer"
+   },
+   {
+    "city": "Chicago (Naperville) – Winter",
+    "state": "IL",
+    "venue": "The Naperville Tennis Club",
+    "start": "2026-12-19",
+    "end": "2026-12-23",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Chicago-Winter",
+    "season": "winter"
+   },
+   {
+    "city": "Columbus",
+    "state": "OH",
+    "venue": "Elysium Tennis",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Columbus",
+    "season": "summer"
+   },
+   {
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Bob Day Tennis Complex",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "url": "https://rafanadalacademycampusa.com/camps-in-dallas",
+    "season": "summer"
+   },
+   {
+    "city": "Denver (Parker)",
+    "state": "CO",
+    "venue": "Parker Racquet Club",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "url": "https://rafanadalacademycampusa.com/camps-in-denver",
+    "season": "summer"
+   },
+   {
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "venue": "Frank Veltri Tennis Center",
+    "start": "2026-12-26",
+    "end": "2026-12-30",
+    "url": "https://rafanadalacademycampusa.com/camps-in-fort-lauderdale",
+    "season": "winter"
+   },
+   {
+    "city": "Houston",
+    "state": "TX",
+    "venue": "Memorial Park Tennis Center",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "url": "https://rafanadalacademycampusa.com/camps-in-houston",
+    "season": "summer"
+   },
+   {
+    "city": "Indianapolis",
+    "state": "IN",
+    "venue": "Barbara Wynne Tennis Center",
+    "start": "2027-05-31",
+    "end": "2027-06-03",
+    "url": "https://rafanadalacademycampusa.com/camps-in-indianapolis",
+    "season": "summer"
+   },
+   {
+    "city": "Jacksonville (Ponte Vedra)",
+    "state": "FL",
+    "venue": "Ponte Vedra High School",
+    "start": "2027-03-15",
+    "end": "2027-03-19",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Jacksonville",
+    "season": "winter"
+   },
+   {
+    "city": "Kansas City",
+    "state": "MO",
+    "venue": "Plaza Tennis Center",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Kansas-City",
+    "season": "summer"
+   },
+   {
+    "city": "Los Angeles (Palos Verdes)",
+    "state": "CA",
+    "venue": "West High School",
+    "start": "2027-07-26",
+    "end": "2027-07-30",
+    "url": "https://rafanadalacademycampusa.com/camps-in-LA-Palos-Verdes",
+    "season": "summer"
+   },
+   {
+    "city": "Las Vegas",
+    "state": "NV",
+    "venue": "Faith Lutheran Middle and High School",
+    "start": "2027-05-31",
+    "end": "2027-06-04",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Las-Vegas",
+    "season": "summer"
+   },
+   {
+    "city": "Los Angeles",
+    "state": "CA",
+    "venue": "Los Angeles Tennis Club",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Los-Angeles",
+    "season": "summer"
+   },
+   {
+    "city": "Los Angeles North (Glendale)",
+    "state": "CA",
+    "venue": "Glendale Tennis Academy",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Los-Angeles-North",
+    "season": "summer"
+   },
+   {
+    "city": "Miami",
+    "state": "FL",
+    "venue": "St. Thomas University",
+    "start": "2027-06-07",
+    "end": "2027-06-11",
+    "url": "https://rafanadalacademycampusa.com/camps-in-miami",
+    "season": "summer"
+   },
+   {
+    "city": "Minneapolis",
+    "state": "MN",
+    "venue": "Inner City Tennis",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://rafanadalacademycampusa.com/camps-in-minneapolis",
+    "season": "summer"
+   },
+   {
+    "city": "Nashville",
+    "state": "TN",
+    "venue": "Ensworth Tennis Center",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Nashville",
+    "season": "summer"
+   },
+   {
+    "city": "Newport Beach",
+    "state": "CA",
+    "venue": "Orange Coast College",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Newport-Beach",
+    "season": "summer"
+   },
+   {
+    "city": "Orlando",
+    "state": "FL",
+    "venue": "Sanlando Tennis Center",
+    "start": "2026-12-19",
+    "end": "2026-12-23",
+    "url": "https://rafanadalacademycampusa.com/camps-in-orlando",
+    "season": "winter"
+   },
+   {
+    "city": "Philadelphia",
+    "state": "PA",
+    "venue": "Swarthmore College",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "url": "https://rafanadalacademycampusa.com/camps-in-philadelphia",
+    "season": "summer"
+   },
+   {
+    "city": "Phoenix",
+    "state": "AZ",
+    "venue": "Phoenix Tennis Center",
+    "start": "2027-05-24",
+    "end": "2027-05-28",
+    "url": "https://rafanadalacademycampusa.com/camps-in-phoenix",
+    "season": "summer"
+   },
+   {
+    "city": "Pittsburgh",
+    "state": "PA",
+    "venue": "Schenley Park",
+    "start": "2027-06-28",
+    "end": "2027-07-02",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Pittsburgh",
+    "season": "summer"
+   },
+   {
+    "city": "Portland",
+    "state": "OR",
+    "venue": "Portland Tennis Center",
+    "start": "2027-08-02",
+    "end": "2027-08-06",
+    "url": "https://rafanadalacademycampusa.com/camps-in-portland",
+    "season": "summer"
+   },
+   {
+    "city": "San Juan",
+    "state": "PR",
+    "venue": "Centro de Tenis Honda",
+    "start": "2027-06-14",
+    "end": "2027-06-18",
+    "url": "https://rafanadalacademycampusa.com/camps-in-puerto-rico",
+    "season": "summer"
+   },
+   {
+    "city": "St. Louis",
+    "state": "MO",
+    "venue": "Dwight Davis Tennis Center",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Saint-Louis",
+    "season": "summer"
+   },
+   {
+    "city": "Salt Lake City",
+    "state": "UT",
+    "venue": "Liberty Park Tennis Center",
+    "start": "2027-06-01",
+    "end": "2027-06-05",
+    "url": "https://rafanadalacademycampusa.com/camps-in-salt-lake-city",
+    "season": "summer"
+   },
+   {
+    "city": "San Antonio",
+    "state": "TX",
+    "venue": "McFarlin Tennis Center",
+    "start": "2027-03-08",
+    "end": "2027-03-12",
+    "url": "https://rafanadalacademycampusa.com/camps-in-San-Antonio",
+    "season": "winter"
+   },
+   {
+    "city": "San Diego",
+    "state": "CA",
+    "venue": "Helix Charter High School",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "url": "https://rafanadalacademycampusa.com/camps-in-San-Diego-II",
+    "season": "summer"
+   },
+   {
+    "city": "San Francisco Bay Area (Hayward)",
+    "state": "CA",
+    "venue": "Chabot College",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://rafanadalacademycampusa.com/camps-in-san-francisco",
+    "season": "summer"
+   },
+   {
+    "city": "San Francisco Bay Area (San Bruno)",
+    "state": "CA",
+    "venue": "Capuchino High School",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "url": "https://rafanadalacademycampusa.com/camps-in-San-Francisco-II",
+    "season": "summer"
+   },
+   {
+    "city": "Santa Barbara",
+    "state": "CA",
+    "venue": "Santa Barbara Polo & Racquet Club",
+    "start": "2026-12-26",
+    "end": "2026-12-30",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Santa-Barbara",
+    "season": "winter"
+   },
+   {
+    "city": "Seattle",
+    "state": "WA",
+    "venue": "Amy Yee Tennis Center",
+    "start": "2027-08-09",
+    "end": "2027-08-13",
+    "url": "https://rafanadalacademycampusa.com/camps-in-seattle",
+    "season": "summer"
+   },
+   {
+    "city": "Washington, D.C. area (Aspen Hill)",
+    "state": "MD",
+    "venue": "The Aspen Hill Club",
+    "start": "2027-07-19",
+    "end": "2027-07-23",
+    "url": "https://rafanadalacademycampusa.com/camps-in-washington",
+    "season": "summer"
+   }
+  ],
+  "international": [
+   {
+    "city": "Asunción",
+    "country": "Paraguay",
+    "venue": "Asunción Tenis Club",
+    "start": "2027-02-01",
+    "end": "2027-02-05",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Asuncion"
+   },
+   {
+    "city": "Bogotá",
+    "country": "Colombia",
+    "venue": "Los Lagartos",
+    "start": "2027-06-21",
+    "end": "2027-06-25",
+    "url": "https://rafanadalacademycampusa.com/camps-in-bogota"
+   },
+   {
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "venue": "Asociación de Deportes Racionales",
+    "start": "2027-01-18",
+    "end": "2027-01-22",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Buenos-Aires"
+   },
+   {
+    "city": "Mexico City",
+    "country": "Mexico",
+    "venue": "Club de Raqueta El Yaqui",
+    "start": "2027-03-22",
+    "end": "2027-03-26",
+    "url": "https://rafanadalacademycampusa.com/camps-in-cdmx"
+   },
+   {
+    "city": "Córdoba",
+    "country": "Argentina",
+    "venue": "Córdoba Lawn Tennis Club",
+    "start": "2027-01-25",
+    "end": "2027-01-29",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Cordoba"
+   },
+   {
+    "city": "Guayaquil",
+    "country": "Ecuador",
+    "venue": "Guayaquil Country Club",
+    "start": "2027-07-05",
+    "end": "2027-07-09",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Guayaquil"
+   },
+   {
+    "city": "Lima",
+    "country": "Peru",
+    "venue": "Country Club Villa",
+    "start": "2027-02-08",
+    "end": "2027-02-12",
+    "url": "https://rafanadalacademycampusa.com/camps-in-lima"
+   },
+   {
+    "city": "Punta del Este",
+    "country": "Uruguay",
+    "venue": "Cantegril Country Club",
+    "start": "2027-01-04",
+    "end": "2027-01-08",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Punta-del-Este"
+   },
+   {
+    "city": "San José",
+    "country": "Costa Rica",
+    "venue": "Costa Rica Country Club",
+    "start": "2027-07-12",
+    "end": "2027-07-16",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Costa-Rica"
+   },
+   {
+    "city": "Santiago",
+    "country": "Chile",
+    "venue": "Club Ossandón",
+    "start": "2027-01-11",
+    "end": "2027-01-15",
+    "url": "https://rafanadalacademycampusa.com/camps-in-Chile"
+   }
+  ]
+ }
+}
