@@ -426,7 +426,7 @@ home = f'''
   <div class="head-row"><div><span class="eyebrow">Avanza at a glance</span><h2 id="glance-h" class="split">The facts, in one place</h2></div></div>
   <div class="glance">
     <div class="rv">
-      <p class="bluf"><strong>Avanza Sports</strong> is a sports-experience company founded in 2013 and the main operating partner of the <strong>Real Madrid Foundation</strong> and the <strong>Rafa Nadal Academy</strong> for camps and experiences, reaching more than 15,000 players every season.</p>
+      <p class="bluf"><strong>Avanza Sports</strong> is a sports-experience company founded in 2013 and an official partner of the <strong>Real Madrid Foundation</strong> and the <strong>Rafa Nadal Academy</strong> for camps and experiences, reaching more than 15,000 players every season.</p>
       <div style="margin-top:36px">{facts_dl([("Founded", "2013"), ("Headquarters", "Wilmington, Delaware, USA &middot; teams in the USA, Spain and Latin America"), ("Partners", "Real Madrid Foundation (football) &middot; Rafa Nadal Academy (tennis &amp; padel)"), ("Programs", "Youth soccer camps &middot; junior &amp; adult tennis camps &middot; padel camps &middot; Madrid &amp; Mallorca experiences &middot; international tournaments &middot; Avanza Tennis Club &middot; Avanza Talent"), ("Footprint", "United States, Mexico, Central America, the Caribbean, South America, Spain and Kuwait")])}</div>
     </div>
     <div class="board rv" aria-label="Season scoreboard">
@@ -448,7 +448,7 @@ home = f'''
     <div class="chap-n" aria-hidden="true">CHAPTER 01 &mdash; FOOTBALL</div>
     <div class="panels wrap on-dark">
       <div class="panel"><span class="eyebrow">Real Madrid Foundation camps</span><h2 id="ch-f">Values that <span class="red">win.</span></h2><p class="lead">Camps led by Real Madrid Foundation coaches, combining football with teamwork, respect and motivation.</p>{kpis([("59", "Cities"), ("7", "Countries"), ("6,500", "Players / season")])}</div>
-      <div class="panel"><span class="eyebrow">The Madrid Experience</span><h3>One week in <span class="red">Madrid.</span></h3><p class="lead">The best players are invited to train at Valdebebas, compete in the Avanza Tournament and live a LaLiga matchday.</p>{kpis([("9", "Trips / season"), ("800", "Players / season")])}</div>
+      <div class="panel"><span class="eyebrow">The Madrid Experience</span><h3>One week in <span class="red">Madrid.</span></h3><p class="lead">Several trips each season to train in Madrid with Real Madrid Foundation coaches, by invitation through our camps.</p>{kpis([("9", "Trips / season"), ("800", "Players / season")])}</div>
       <div class="panel"><span class="eyebrow">International tournaments</span><h3>Compete with <span class="red">the world.</span></h3><p class="lead">Donosti Cup, MIC Football and MadCup: we handle everything so teams can focus on the game.</p><a class="btn btn-red" href="real-madrid-foundation.html" style="margin-top:28px">Discover football {ARR}</a></div>
     </div>
     <div class="rail" aria-hidden="true"><span>Camps</span><span>Madrid</span><span>Tournaments</span></div>
@@ -484,7 +484,7 @@ home += f'''
     <svg class="line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M0 60 C 160 -10, 330 130, 500 60 S 840 -10, 1000 60"/><path class="fg" d="M0 60 C 160 -10, 330 130, 500 60 S 840 -10, 1000 60"/></svg>
     <ol class="steps4">
       <li class="rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2-1 4h-4l-1-4z"/></svg></div><h3>Local camp</h3><p>Players join a Real Madrid Foundation camp in their own city, coached by Foundation staff.</p></li>
-      <li class="rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-6-4-2 1 4 5-5 2-2-2-1 1z"/></svg></div><h3>Madrid Experience</h3><p>The best players are invited to a week of training and culture in Madrid.</p></li>
+      <li class="rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M2 16l20-6-3-3-6 2-6-4-2 1 4 5-5 2-2-2-1 1z"/></svg></div><h3>Madrid Experience</h3><p>Several trips each season to train in Madrid with Foundation coaches, by invitation through the camps.</p></li>
       <li class="rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg></div><h3>International tournament</h3><p>Standout players compete abroad in events like the Donosti Cup.</p></li>
       <li class="rv"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Player report</h3><p>Each tournament player receives an individual Avanza Player Report and Player Card.</p></li>
     </ol>
@@ -492,7 +492,7 @@ home += f'''
 </div></section>
 
 <section class="sec" aria-labelledby="brands-h"><div class="wrap">
-  <div class="head-row"><div><span class="eyebrow">Working with the best brands</span><h2 id="brands-h" class="split">Two icons. <span class="red">One standard.</span></h2></div><p>Avanza Sports is the main partner of the Real Madrid Foundation and the Rafa Nadal Academy for camps and experiences.</p></div>
+  <div class="head-row"><div><span class="eyebrow">Working with the best brands</span><h2 id="brands-h" class="split">Two icons. <span class="red">One standard.</span></h2></div><p>Avanza Sports is an official partner of the Real Madrid Foundation and the Rafa Nadal Academy for camps and experiences.</p></div>
   <div class="partners2">
     <a class="pc rv" href="real-madrid-foundation.html" data-cursor="View">{img("rmf-madrid.jpg", "Players and coaches at Valdebebas during the Madrid Experience", "bgi")}<div>{img("logo-rmf-white.png", "Real Madrid Foundation logo", "plogo")}<h3>Real Madrid Foundation</h3><blockquote>&ldquo;The ultimate symbol of excellence in sports &mdash; passion, ambition and glory.&rdquo;</blockquote></div><div class="facts"><div><b>7</b><span>Countries</span></div><div><b>59</b><span>Cities</span></div><div><b>6,500</b><span>Players / season</span></div></div></a>
     <a class="pc rv" href="rafa-nadal-academy.html" data-cursor="View">{img("mallorca-group.jpg", "Players with coaches at the Rafa Nadal Academy in Mallorca", "bgi")}<div>{img("rna-logo-white.png", "Rafa Nadal Academy logo", "plogo rna")}<h3>Rafa Nadal Academy</h3><blockquote>&ldquo;The pinnacle of dedication, resilience and sporting excellence.&rdquo;</blockquote></div><div class="facts"><div><b>11</b><span>Countries</span></div><div><b>52</b><span>Cities</span></div><div><b>5,500</b><span>Players / season</span></div></div></a>

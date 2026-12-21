@@ -775,3 +775,155 @@ form.cform{background:#fff;border-radius:var(--r);padding:clamp(26px,4vw,48px);b
   .sched td:last-child{grid-column:2;grid-row:1;text-align:right}
   .sched-st{padding:18px 18px 6px}
 }
+
+/* ==========================================================================
+   v3 — "More air": larger blocks, more space between text and sections
+   ========================================================================== */
+:root{--wrap:1440px;--pad:clamp(22px,5.2vw,92px);--r:26px}
+body{font-size:18px;line-height:1.7}
+.btn{padding:19px 32px;min-height:58px;gap:16px}
+.eyebrow{font-size:13px}
+.site-head .wrap{height:96px}
+/* sections */
+.sec{padding:clamp(112px,15vw,260px) 0}
+.sec.tight{padding:clamp(92px,10vw,170px) 0}
+.head-row{gap:56px;margin-bottom:clamp(60px,8.4vw,136px)}
+.head-row h2,.h2{margin-top:30px}
+.head-row p{max-width:500px;font-size:clamp(18px,1.4vw,20.5px);line-height:1.72}
+.lead{font-size:clamp(18.5px,1.62vw,23.5px);line-height:1.68}
+.bluf{line-height:1.5}
+/* hero */
+.hero h1{margin-top:28px}
+.hero-row{gap:34px;margin-top:40px;max-width:660px}
+.hero-meta{margin-top:64px;padding-top:30px}
+/* film + manifesto */
+.film-inner{gap:48px;padding-bottom:64px}
+.manifesto{padding:clamp(130px,17vw,290px) 0}
+.manifesto p.big{line-height:1.12}
+.manifesto .sign{margin-top:84px;gap:36px}
+/* at a glance */
+.glance{gap:clamp(48px,7.4vw,136px)}
+.facts-dl div{padding:22px 0}
+.board{padding:clamp(28px,3.6vw,52px)}
+.board .bhead{margin-bottom:30px}
+.board .rows{gap:16px}
+.brow{padding:20px 22px}
+/* chapters */
+.chapter .panel{max-width:700px}
+.chapter .panel h2,.chapter .panel h3{margin:28px 0 32px}
+.chapter .panel .kpis{margin-top:48px}
+.kpis{gap:clamp(30px,5.4vw,88px)}
+.kpis span{margin-top:12px}
+/* tennis editorial */
+.tennis-ed{gap:34px}
+.tennis-ed .t-copy h2{margin:28px 0 34px}
+.tennis-ed .t-b{gap:34px}
+/* projects */
+.hscroll .track{gap:34px}
+.hscroll .intro{padding-right:64px}
+.hscroll .intro h2{margin:28px 0 32px}
+.hscroll .hint{margin-top:48px}
+@media (min-width:901px){.pcard{width:min(520px,80vw);height:min(76vh,720px);padding:38px}.pcard p{margin-top:14px;font-size:16.5px}}
+/* pathway / brands / map / growth */
+.steps4{gap:30px}
+.steps4 li{padding:44px 36px 48px}
+.steps4 li .ico{width:64px;height:64px;margin-bottom:34px}
+.steps4 h3{margin-bottom:16px}
+.steps4 p{font-size:16.5px;line-height:1.65}
+.partners2{gap:34px}
+@media (min-width:901px){.pc{min-height:700px}}
+.pc{padding:clamp(30px,4vw,60px)}
+.pc h3{margin:20px 0}
+.pc .facts{gap:40px;padding-top:26px;margin-top:34px}
+.map-wrap{margin-top:36px}
+.legend{margin-top:28px;gap:30px}
+.regions{gap:44px;margin-top:100px}
+.regions .rg{padding-top:28px}
+.regions .sub{margin-bottom:22px}
+.chips{gap:10px}
+.growth{gap:clamp(48px,6.4vw,120px)}
+/* faq / journal / cta / footer */
+.faq{gap:clamp(48px,7.4vw,136px)}
+.faq .side h2{margin:28px 0 30px}
+.qa summary{padding:32px 0}
+.qa .ans{padding-bottom:36px;line-height:1.75}
+.posts{gap:clamp(28px,3vw,44px);row-gap:clamp(48px,5vw,80px)}
+.post{gap:20px}
+.post h3{font-size:clamp(24px,1.9vw,28px);line-height:1.08}
+.feature-post{gap:clamp(36px,5vw,88px);margin-bottom:clamp(90px,10vw,150px)}
+.feature-post h2{margin:24px 0}
+.cta .wrap{padding-top:clamp(120px,15vw,250px);padding-bottom:clamp(120px,15vw,250px);gap:56px}
+.cta .side{gap:28px}
+.site-foot{padding-top:clamp(110px,11vw,160px)}
+.f-grid{gap:56px;padding-bottom:96px}
+.f-grid h4{margin-bottom:26px}
+.f-grid ul{gap:14px}
+.f-bottom{padding:32px 0 36px}
+/* inner pages */
+.phero{min-height:92vh}
+.phero .wrap{padding-top:clamp(160px,22vh,210px);padding-bottom:clamp(64px,8vw,120px)}
+.crumbs{margin-bottom:34px}
+.phero h1{margin-top:26px}
+.phero .lead{margin-top:36px}
+.phero-foot{margin-top:68px;padding-top:32px;gap:40px}
+.phero-sm{padding:clamp(170px,22vh,220px) 0 clamp(72px,8vw,110px)}
+.phero-sm h1{margin:24px 0 20px}
+.split2{gap:clamp(48px,7.4vw,136px)}
+.split2 h2{margin:28px 0 32px}
+.checks{margin-top:38px;gap:18px}
+.feats{gap:30px}
+.feat{padding:42px 34px;gap:18px}
+.gallery{gap:20px}
+.timeline li{padding:36px 28px 0 0}
+.dests{gap:20px}
+.players,.youth,.pillars{gap:30px}
+.player .info{padding:38px}
+.ycard{padding:40px;gap:26px}
+.pillar figcaption{padding:40px}
+.team{gap:26px}
+.member h3{margin-top:18px}
+.prow{padding:76px 0;gap:clamp(28px,5vw,80px)}
+.prow p{margin-top:22px}
+.prow .more{margin-top:32px}
+.contact-grid{gap:clamp(48px,6.4vw,120px)}
+.cinfo{gap:18px}
+.cbox{padding:32px 34px;gap:22px}
+form.cform{padding:clamp(30px,4.6vw,64px);gap:22px}
+.values{padding:clamp(34px,4.6vw,64px)}
+.quote-band .wrap{padding-top:clamp(120px,15vw,240px);padding-bottom:clamp(120px,15vw,240px)}
+.quote-band cite{margin-top:40px}
+.table-facts th,.table-facts td{padding:20px 16px}
+/* camps hubs */
+.tldr{padding:clamp(32px,3.6vw,52px) clamp(30px,4vw,60px) clamp(32px,3.6vw,52px) clamp(76px,6.6vw,108px)}
+.tldr b{margin-bottom:14px}
+.sched-grid{column-gap:32px;margin-top:60px}
+.sched-st{padding:30px 30px 14px;margin-bottom:32px}
+.sched-st h3{margin-bottom:18px}
+.cities{margin-top:clamp(80px,9vw,130px);padding-top:56px}
+.cities h3{margin-bottom:28px}
+.cities li{padding:8px 0}
+.steps-list{margin-top:42px;gap:28px}
+.sources{margin-top:52px;padding:30px 34px}
+.duo{gap:34px;margin-top:clamp(80px,9vw,130px)}
+.duo-card > div{padding:42px}
+.duo-card h2{margin:18px 0 18px}
+.duo-card p{margin-bottom:30px}
+.svc-grid{gap:34px;margin-top:clamp(80px,9vw,130px)}
+.svc > div{padding:34px}
+.svc h2{margin-bottom:14px}
+/* articles */
+.art-layout{padding-top:clamp(70px,8vw,130px);padding-bottom:clamp(110px,12vw,190px)}
+.art-body > * + *{margin-top:1.3em}
+.art-body h2{margin-top:2.1em}
+@media (max-width:760px){
+  body{font-size:17px}
+  .tldr{padding-left:28px;padding-top:66px}
+  .sched-st{padding:22px 20px 8px}
+  .steps4 li{padding:34px 28px 36px}
+  .site-head .wrap{height:84px}
+  .head-row{gap:28px}
+}
+/* hero always fits one screen so the 3D ball keeps its framing */
+@media (min-width:761px){.hero-row .lead{max-width:560px}}
+@media (min-width:761px){.hero h1{max-width:1440px;margin-top:22px}.hero-row{margin-top:30px;gap:24px}}
+@media (max-height:1200px) and (min-width:761px){.hero-meta{display:none}}
