@@ -5,6 +5,8 @@ import os, re, json, html, math, datetime
 from PIL import Image
 
 OUT = os.path.dirname(os.path.abspath(__file__))
+DEST = os.path.abspath(os.environ.get("AVZ_OUT") or OUT)   # where generated pages go (web build: _site)
+os.makedirs(DEST, exist_ok=True)
 SEED = json.load(open(os.path.join(OUT, "content", "posts.json"), encoding="utf-8"))
 SITECFG = json.load(open(os.path.join(OUT, "content", "site.json"), encoding="utf-8"))
 FORM_TO = SITECFG.get("formEmail", "info@avanzasports.com")
@@ -14,6 +16,11 @@ WEB = TARGET == "web"
 INDEXABLE = WEB and bool(SITECFG.get("indexable"))
 def post_href(p): return f"journal-{p['slug']}.html" if WEB else f"post.html#{p['slug']}"
 POSTS = sorted([p for p in SEED if p.get("status") == "published"], key=lambda p: p["date"], reverse=True)
+def post_path(p):
+    c = p.get("canonical") or ""
+    if c.startswith("https://avanzasports.com/"): return c[len("https://avanzasports.com"):]
+    y, m, d = p["date"].split("-"); return f"/{y}/{m}/{d}/{p['slug']}/"
+JPAGES = {f"journal-{p['slug']}.html": post_path(p) for p in POSTS}
 def cover(p):
     cp = p.get("coverPath") or ""
     return cp.split("/", 1)[1] if re.match(r"^assets/[A-Za-z0-9/_.-]+\.(jpe?g|png|webp|gif)$", cp, re.I) and os.path.exists(os.path.join(OUT, cp)) else "og-image.jpg"
@@ -34,6 +41,11 @@ PAGES = {
     "padel-camps.html": "/padel-camps/", "avanza-talent.html": "/avanza-talent/", "avanza-tennis-club.html": "/avanza-tennis-club/",
     "football-tournaments.html": "/football-tournaments/", "blog.html": "/journals/", "contact.html": "/contact/", "facts.html": "/facts/",
 }
+PAGES.update({"soccer-camps.html": "/soccer-camps/", "tennis-camps.html": "/tennis-camps/", "summer-camps.html": "/summer-camps/",
+              "madrid-experience.html": "/madrid-experience/", "what-we-do.html": "/what-we-do/",
+              "es-futbol.html": "/es/campamentos-de-futbol/", "es-tenis.html": "/es/campamentos-de-tenis/"})
+for _slug in ("privacy-policy", "legal-notice", "cookie-policy", "accessibility", "faqs", "me-recreational-faqs", "receipts", "receipts-privacy"):
+    if os.path.exists(os.path.join(OUT, "content", "legacy", "pages", _slug + ".json")): PAGES[_slug + ".html"] = "/" + _slug + "/"
 PROJECT_PAGES = {"real-madrid-foundation.html", "rafa-nadal-academy.html", "padel-camps.html", "avanza-talent.html", "avanza-tennis-club.html", "football-tournaments.html"}
 
 
@@ -88,7 +100,6 @@ def md_html(src):
 def md_words(src): return len(re.sub(r"[#>*_`\[\]()!]", " ", re.sub(r"\]\([^)]*\)", "]", src or "")).split())
 
 TEMPLATES = {"post.html": "/blog/", "admin.html": "/admin/"}
-JPAGES = {}
 def path_of(f): return PAGES.get(f) or TEMPLATES.get(f) or JPAGES.get(f) or XPAGES[f]
 def url(f): return SITE + path_of(f)
 XPAGES = {}   # extra generated pages (legal, legacy FAQ, landing pages) registered at build time
@@ -96,6 +107,7 @@ BASE = (SITECFG.get("basePath") or ("/" if SITECFG.get("domain") else "/avanzasp
 def out_file(f):
     if not WEB: return f
     p = path_of(f).strip("/")
+    if p.endswith(".html"): return p
     return (p + "/index.html") if p else "index.html"
 def rel(f):
     p = path_of(f).lstrip("/")
@@ -114,7 +126,7 @@ def localize(doc, f):
     doc = re.sub(r'href="(#[A-Za-z][^"]*)"', lambda m: f'href="{me}{m.group(1)}"', doc)
     return doc
 def write_page(f, doc):
-    fp = os.path.join(OUT, out_file(f)); os.makedirs(os.path.dirname(fp) or OUT, exist_ok=True)
+    fp = os.path.join(DEST, out_file(f)); os.makedirs(os.path.dirname(fp) or DEST, exist_ok=True)
     with open(fp, "w") as fh: fh.write(localize(doc, f))
 def esc(s): return html.escape(s, quote=True)
 
@@ -137,7 +149,7 @@ LI = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-h
 TT = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.4a7.9 7.9 0 0 0 4.4 1.4V6.4a4.5 4.5 0 0 1-4.4-4.4z"/></svg>'
 FB = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.5L14 1.5C10.1 1.5 9.3 4.4 9.3 6.3v2.2H7v4h2.3V22.5H14V12.5h3.2l.4-4z"/></svg>'
 
-NAV = [("index.html", "Home"), ("about.html", "About"), ("projects.html", "Projects"), ("facts.html", "Key facts"), ("blog.html", "Journal"), ("contact.html", "Contact")]
+NAV = [("soccer-camps.html", "Soccer camps"), ("tennis-camps.html", "Tennis camps"), ("projects.html", "Projects"), ("about.html", "About"), ("blog.html", "Journal"), ("contact.html", "Contact")]
 
 # ------------------------------------------------------------------ shared data
 FACTS = {
@@ -148,32 +160,35 @@ FACTS = {
 }
 RMF_COUNTRIES = ["United States", "Mexico", "Costa Rica", "Ecuador", "Peru", "Puerto Rico", "Dominican Republic"]
 RNA_COUNTRIES = ["United States", "Puerto Rico", "Mexico", "Colombia", "Ecuador", "Costa Rica", "Peru", "Chile", "Argentina", "Panama", "Paraguay", "Uruguay"]
-DEFINITION = ("Avanza Sports is a sports-experience company founded in 2013 and the main operating partner of the "
-              "Real Madrid Foundation and the Rafa Nadal Academy for camps and experiences. It runs youth football camps, "
-              "junior and adult tennis camps, padel camps, international youth tournaments and sports trips across the Americas, "
-              "Spain and the Middle East, reaching more than 15,000 players every season.")
+DEFINITION = ("Avanza Sports (also Avanza USA) is a US sports management and experiences company founded in 2013 and an official "
+              "partner of the Real Madrid Foundation and the Rafa Nadal Academy. It runs Real Madrid Foundation youth soccer camps, "
+              "Rafa Nadal Academy junior and adult tennis camps, padel camps, international youth tournaments and sports trips across the "
+              "United States, Latin America, Spain and the Middle East, reaching more than 15,000 players every season.")
 
 ORG = {
-    "@type": ["Organization", "SportsOrganization"], "@id": ORG_ID, "name": "Avanza Sports", "alternateName": "Avanza",
+    "@type": ["Organization", "SportsOrganization"], "@id": ORG_ID, "name": "Avanza Sports", "alternateName": ["Avanza", "Avanza USA", "Avanza Sports USA"], "legalName": "Avanza Sports",
     "url": SITE + "/", "logo": {"@type": "ImageObject", "url": LOGO}, "image": SITE + "/assets/og-image.jpg",
     "description": DEFINITION, "slogan": "Changing lives through sports", "foundingDate": "2013",
     "email": "info@avanzasports.com", "telephone": "+1-305-320-9545",
     "address": {"@type": "PostalAddress", "streetAddress": "1290 N Orange St.", "addressLocality": "Wilmington", "addressRegion": "DE", "postalCode": "19801", "addressCountry": "US"},
     "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": "info@avanzasports.com", "telephone": "+1-305-320-9545", "availableLanguage": ["English", "Spanish"]}],
     "areaServed": sorted(set(RMF_COUNTRIES + RNA_COUNTRIES + ["Spain", "Kuwait"])),
-    "sport": ["Football", "Tennis", "Padel"],
-    "knowsAbout": ["Youth football camps", "Junior tennis camps", "Adult tennis camps", "Padel camps", "International youth football tournaments", "Sports travel experiences", "Tennis player representation", "Values-based sports education"],
-    "sameAs": ["https://www.instagram.com/avanzasports/", "https://www.youtube.com/@avanzasports3469"],
+    "sport": ["Soccer", "Tennis", "Padel"],
+    "knowsAbout": ["Youth soccer camps", "Summer soccer camps", "Real Madrid Foundation clinics", "Junior tennis camps", "Adult tennis camps", "Rafa Nadal Academy methodology", "Padel camps", "International youth soccer tournaments", "Sports travel experiences", "Tennis player representation", "Sports management", "Values-based sports education"],
+    "brand": [{"@type": "Brand", "name": "Real Madrid Foundation Soccer Camps USA", "url": "https://rmfclinicsusa.com/"}, {"@type": "Brand", "name": "Rafa Nadal Academy Camps USA", "url": "https://rafanadalacademycampusa.com/"}],
+    "subjectOf": [{"@type": "NewsArticle", "url": "https://www.realmadrid.com/en-US/news/club/foundation/este-verano-los-clinics-de-la-fundacion-real-madrid-continuan-en-estados-unidos-24-04-2026", "publisher": {"@type": "Organization", "name": "Real Madrid Foundation", "url": "https://www.realmadrid.com/"}},
+                  {"@type": "NewsArticle", "url": "https://www.realmadrid.com/en-US/news/club/foundation/exito-de-los-clinics-de-la-fundacion-real-madrid-a-estados-unidos-28-08-2025", "publisher": {"@type": "Organization", "name": "Real Madrid Foundation", "url": "https://www.realmadrid.com/"}}],
+    "sameAs": ["https://www.instagram.com/avanzasports/", "https://www.youtube.com/@avanzasports3469", "https://rmfclinicsusa.com/", "https://rafanadalacademycampusa.com/"],
     "numberOfEmployees": {"@type": "QuantitativeValue", "value": 21},
 }
 
 # ------------------------------------------------------------------ head / header / footer
-def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"):
+def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", lang="en-US", alts=None):
     canon = url(f)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     pre = f'<link rel="preload" as="image" href="assets/{preload_hero}">' if preload_hero else ""
     return f'''<!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="{lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -181,13 +196,12 @@ def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="en" href="{canon}">
-<link rel="alternate" hreflang="x-default" href="{canon}">
+{"".join(f'<link rel="alternate" hreflang="{hl}" href="{url(af)}">' for hl, af in (alts or [("en-us", f), ("x-default", f)]))}
 <meta name="theme-color" content="#0A0A0B">
 <meta name="author" content="Avanza Sports">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avanza Sports">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{lang.replace('-', '_')}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
@@ -229,27 +243,27 @@ FOOTER = f'''<footer class="site-foot"><div class="wrap">
   <div class="f-grid">
     <div class="f-brand">
       {img("logo-h-white.png", "Avanza Sports")}
-      <p>World-class sports programs that connect athletes of all levels with the values, passion and inspiration of the game. Official partner of the Real Madrid Foundation and the Rafa Nadal Academy.</p>
+      <p>Official Real Madrid Foundation soccer camps and Rafa Nadal Academy tennis camps across the United States, Latin America and Spain. Changing lives through sports since 2013.</p>
       <form class="news" aria-label="Newsletter" data-to="{FORM_TO}"><label class="sr-only" for="nl">Email address</label><input id="nl" type="email" name="email" required placeholder="Your email" autocomplete="email"><button type="submit">Subscribe</button></form>
       <p class="news-note">By subscribing you agree with our Privacy Policy.</p>
       <p class="news-ok">Thanks! You&rsquo;re on the list.</p>
     </div>
-    <nav aria-label="Company"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="projects.html">Projects</a></li><li><a href="facts.html">Key facts &amp; media</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-    <nav aria-label="Projects"><h4>Projects</h4><ul><li><a href="real-madrid-foundation.html">Real Madrid Foundation</a></li><li><a href="rafa-nadal-academy.html">Rafa Nadal Academy</a></li><li><a href="padel-camps.html">Padel Camps</a></li><li><a href="avanza-talent.html">Avanza Talent</a></li><li><a href="avanza-tennis-club.html">Avanza Tennis Club</a></li><li><a href="football-tournaments.html">Football Tournaments</a></li></ul></nav>
+    <nav aria-label="Camps"><h4>Camps</h4><ul><li><a href="soccer-camps.html">Soccer camps USA</a></li><li><a href="tennis-camps.html">Tennis camps USA</a></li><li><a href="summer-camps.html">Summer camps 2027</a></li><li><a href="madrid-experience.html">Madrid Experience</a></li><li><a href="padel-camps.html">Padel camps</a></li><li><a href="es-futbol.html" hreflang="es">Campamentos (espa&ntilde;ol)</a></li></ul></nav>
+    <nav aria-label="Company"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="what-we-do.html">What we do</a></li><li><a href="projects.html">Projects</a></li><li><a href="facts.html">Key facts &amp; media</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     <div><h4>Contact</h4><address style="font-style:normal"><ul><li>1290 N Orange St.<br>Wilmington, DE 19801, USA</li><li><a href="mailto:info@avanzasports.com">info@avanzasports.com</a></li><li><a href="tel:+13053209545">+1 305-320-9545</a></li></ul></address>
-      <div class="social"><a href="https://www.instagram.com/avanzasports/" aria-label="Instagram">{IG}</a><a href="https://www.youtube.com/@avanzasports3469" aria-label="YouTube">{YT}</a><a href="#" aria-label="TikTok">{TT}</a><a href="#" aria-label="Facebook">{FB}</a><a href="#" aria-label="LinkedIn">{LI}</a></div>
+      <div class="social"><a href="https://www.instagram.com/avanzasports/" aria-label="Instagram">{IG}</a><a href="https://www.youtube.com/@avanzasports3469" aria-label="YouTube">{YT}</a></div>
     </div>
   </div>
-  <div class="f-bottom"><span>&copy; 2026 Avanza Sports. All rights reserved.</span><nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Legal Notice</a><a href="#">Cookies Policy</a><a href="#">Accessibility</a></nav></div>
+  <div class="f-bottom"><span>&copy; 2026 Avanza Sports. All rights reserved.</span><nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="legal-notice.html">Legal Notice</a><a href="cookie-policy.html">Cookie Policy</a><a href="accessibility.html">Accessibility</a></nav></div>
 </div>
 <div class="giant" aria-hidden="true">AVANZA SPORTS</div>
 </footer>'''
 
-def page(f, title, desc, body, graph, loader=False, og_img="og-image.jpg", preload_hero=None, robots=None, md=False):
+def page(f, title, desc, body, graph, loader=False, og_img="og-image.jpg", preload_hero=None, robots=None, md=False, lang="en-US", alts=None):
     ld = [dict(ORG), {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Avanza Sports", "publisher": {"@id": ORG_ID}, "inLanguage": "en"}] + graph
     load = ('<div class="loader" aria-hidden="true"><img class="lg" src="assets/symbol-red.png" alt="" width="317" height="300">'
             '<div><div class="count"><b>00</b><small>Changing lives through sports</small></div><div class="bar"><i></i></div></div></div>') if loader else ""
-    doc = f'''{head(f, title, desc, ld, og_img, preload_hero, **({"robots": robots} if robots else ({} if (INDEXABLE or not WEB) else {"robots": "noindex, follow"})))}
+    doc = f'''{head(f, title, desc, ld, og_img, preload_hero, lang=lang, alts=alts, **({"robots": robots} if robots else ({} if (INDEXABLE or not WEB) else {"robots": "noindex, follow"})))}
 <body>
 {load}
 <div class="grain" aria-hidden="true"></div>
@@ -296,7 +310,7 @@ def phero(f, crumbs, eyebrow, h1, lead, bg, extra="", alt=""):
   <div class="wrap on-dark">
     <nav aria-label="Breadcrumb">{crumbs_html(crumbs)}</nav>
     <span class="eyebrow">{eyebrow}</span>
-    <h1 class="split">{h1}</h1>
+    <h1 class="split{' h1-long' if len(re.sub('<[^>]+>|&[a-z]+;', 'x', h1)) > 34 else ''}">{h1}</h1>
     <p class="lead rv">{lead}</p>
     {extra}
   </div>
@@ -318,12 +332,12 @@ def cta(title='Let&rsquo;s start a <span class="outline">great work</span> right
 </section>'''
 
 PROJECTS = [
-    ("real-madrid-foundation.html", "rmf-coach.jpg", "Football", "Real Madrid Foundation", "Soccer camps in 59 cities across 7 countries, plus the Madrid Experience.", "Real Madrid Foundation coach with young players"),
+    ("real-madrid-foundation.html", "rmf-coach.jpg", "Soccer", "Real Madrid Foundation", "Soccer camps in 59 cities across 7 countries, plus the Madrid Experience.", "Real Madrid Foundation coach with young players"),
     ("rafa-nadal-academy.html", "junior-group.jpg", "Tennis", "Rafa Nadal Academy", "Junior and adult camps in 52 cities across 11 countries.", "Junior players celebrating at a Rafa Nadal Academy camp"),
     ("padel-camps.html", "padel-woman.jpg", "Padel", "Padel Camps", "The official Rafa Nadal Academy padel camps for adults.", "Player preparing a padel shot"),
     ("avanza-talent.html", "talent-pablo.jpg", "Talent", "Avanza Talent", "Finding, developing and promoting the next generation.", "Pablo Llamas hitting a backhand at the US Open"),
     ("avanza-tennis-club.html", "exp-paris.jpg", "Experiences", "Avanza Tennis Club", "Grand Slam trips and training in Mallorca for adults.", "Centre court at Roland Garros"),
-    ("football-tournaments.html", "tour-girls.jpg", "Football", "Football Tournaments", "Donosti Cup, MIC Football and MadCup, fully managed.", "Girls team celebrating at a tournament"),
+    ("football-tournaments.html", "tour-girls.jpg", "Soccer", "Youth Soccer Tournaments", "Donosti Cup, MIC Football and MadCup, fully managed.", "Girls team celebrating at a tournament"),
 ]
 def fmt_date(iso):
     d = datetime.date.fromisoformat(iso); return d.strftime("%b %d, %Y")
@@ -363,7 +377,7 @@ def world_map():
 # ================================================================== HOME
 HOME_FAQ = [
     ("What is Avanza Sports?", f"<p>{DEFINITION}</p>"),
-    ("Where does Avanza Sports run camps?", "<p>Real Madrid Foundation football camps run in 59 cities across the United States, Mexico, Costa Rica, Ecuador, Peru, Puerto Rico and the Dominican Republic. Rafa Nadal Academy tennis camps run in 52 cities across the United States, Puerto Rico, Mexico, Colombia, Ecuador, Costa Rica, Peru, Chile, Argentina, Panama, Paraguay and Uruguay. Experiences and tournaments take place in Spain, and a football program runs in Kuwait.</p>"),
+    ("Where does Avanza Sports run camps?", "<p>Real Madrid Foundation soccer camps run in 59 cities across the United States, Mexico, Costa Rica, Ecuador, Peru, Puerto Rico and the Dominican Republic. Rafa Nadal Academy tennis camps run in 52 cities across the United States, Puerto Rico, Mexico, Colombia, Ecuador, Costa Rica, Peru, Chile, Argentina, Panama, Paraguay and Uruguay. Experiences and tournaments take place in Spain, and a football program runs in Kuwait.</p>"),
     ("How many players take part each season?", "<p>More than 15,000 players join an Avanza Sports program every season: around 6,500 in Real Madrid Foundation camps, around 5,500 in Rafa Nadal Academy camps, plus the Madrid and Mallorca experiences, padel camps and international tournaments.</p>"),
     ("Who coaches the camps?", "<p>Real Madrid Foundation camps are led by Real Madrid Foundation coaches using the Foundation&rsquo;s values-based methodology. Rafa Nadal Academy camps are led by Rafa Nadal Academy coaches, with a methodology built on years at the top of the ATP Tour.</p>"),
     ("How do I register for a camp?", "<p>Registration is handled on each program&rsquo;s official site: <a href=\"https://rmfclinicsusa.com\">rmfclinicsusa.com</a> for Real Madrid Foundation camps in the USA, <a href=\"https://frmclinicsmexico.com\">frmclinicsmexico.com</a> for Mexico, <a href=\"https://frmclinicsavanza.com\">frmclinicsavanza.com</a> for the rest of Latin America and <a href=\"https://rafanadalacademycampusa.com\">rafanadalacademycampusa.com</a> for Rafa Nadal Academy camps.</p>"),
@@ -377,10 +391,10 @@ home = f'''
   <canvas data-stage="tennis" aria-hidden="true"></canvas>
   <div class="wrap on-dark">
     <span class="live">Season 2026&ndash;27 &middot; Registrations open</span>
-    <h1 id="hero-h" class="split">Changing lives <span class="red">through sports</span></h1>
+    <h1 id="hero-h"><span class="h1-kicker">Real Madrid Foundation soccer camps &amp; Rafa Nadal Academy tennis camps</span><span class="split">Changing lives <span class="red">through sports</span></span></h1>
     <div class="hero-row">
-      <p class="lead rv">Since 2013 we build world-class camps, experiences and tournaments with the Real Madrid Foundation and the Rafa Nadal Academy, for players across the Americas, Spain and beyond.</p>
-      <div class="btns rv"><a class="btn btn-red" href="projects.html" data-cursor="Go">Explore our projects {ARR}</a><a class="btn btn-ghost" href="about.html">Who we are</a></div>
+      <p class="lead rv">Official youth soccer and tennis camps in 70+ US cities, trips to Madrid and Mallorca and international tournaments, built with the Real Madrid Foundation and the Rafa Nadal Academy since 2013.</p>
+      <div class="btns rv"><a class="btn btn-red" href="soccer-camps.html" data-cursor="Go">Soccer camps {ARR}</a><a class="btn btn-ghost" href="tennis-camps.html">Tennis camps</a></div>
     </div>
     <div class="hero-meta rv">
       <div><b>15,000+</b>Players per season</div><div><b>140+</b>Events per season</div><div><b>110+</b>Cities</div><div><b>2</b>Iconic partners</div>
@@ -412,7 +426,7 @@ home = f'''
   <div class="glance">
     <div class="rv">
       <p class="bluf"><strong>Avanza Sports</strong> is a sports-experience company founded in 2013 and the main operating partner of the <strong>Real Madrid Foundation</strong> and the <strong>Rafa Nadal Academy</strong> for camps and experiences, reaching more than 15,000 players every season.</p>
-      <div style="margin-top:36px">{facts_dl([("Founded", "2013"), ("Headquarters", "Wilmington, Delaware, USA &middot; teams in the USA, Spain and Latin America"), ("Partners", "Real Madrid Foundation (football) &middot; Rafa Nadal Academy (tennis &amp; padel)"), ("Programs", "Youth football camps &middot; junior &amp; adult tennis camps &middot; padel camps &middot; Madrid &amp; Mallorca experiences &middot; international tournaments &middot; Avanza Tennis Club &middot; Avanza Talent"), ("Footprint", "United States, Mexico, Central America, the Caribbean, South America, Spain and Kuwait")])}</div>
+      <div style="margin-top:36px">{facts_dl([("Founded", "2013"), ("Headquarters", "Wilmington, Delaware, USA &middot; teams in the USA, Spain and Latin America"), ("Partners", "Real Madrid Foundation (football) &middot; Rafa Nadal Academy (tennis &amp; padel)"), ("Programs", "Youth soccer camps &middot; junior &amp; adult tennis camps &middot; padel camps &middot; Madrid &amp; Mallorca experiences &middot; international tournaments &middot; Avanza Tennis Club &middot; Avanza Talent"), ("Footprint", "United States, Mexico, Central America, the Caribbean, South America, Spain and Kuwait")])}</div>
     </div>
     <div class="board rv" aria-label="Season scoreboard">
       <div class="bhead"><span>Avanza scoreboard</span><span>Season 26&ndash;27</span></div>
@@ -517,8 +531,8 @@ home += f'''
 </div></section>
 {cta()}
 '''
-page("index.html", "Avanza Sports | Real Madrid Foundation & Rafa Nadal camps",
-     "Avanza Sports runs Real Madrid Foundation football camps, Rafa Nadal Academy tennis & padel camps, tournaments and experiences for 15,000+ players a season.",
+page("index.html", "Real Madrid Foundation & Rafa Nadal Academy Camps | Avanza Sports",
+     "Official Real Madrid Foundation soccer camps (ages 5–17) and Rafa Nadal Academy tennis camps in 70+ US cities. 2027 dates, Madrid trips and tournaments.",
      home, [webpage_ld("index.html", "Avanza Sports — Changing lives through sports", DEFINITION, "WebPage"), crumbs_ld([("Home", None)], "index.html"), faq_ld(HOME_FAQ, "index.html"),
             {"@type": "ItemList", "@id": url("index.html") + "#projects", "name": "Avanza Sports projects", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "url": url(h)} for k, (h, i, t, n, s, a) in enumerate(PROJECTS)]},
             {"@type": "VideoObject", "name": "Avanza Sports — the film", "description": "Players at Real Madrid Foundation camps organised by Avanza Sports.", "thumbnailUrl": SITE + "/assets/video-poster.jpg", "embedUrl": "https://www.youtube.com/embed/EISyVfwmYVs", "contentUrl": "https://youtu.be/EISyVfwmYVs", "publisher": {"@id": ORG_ID}}],
@@ -567,8 +581,8 @@ about = phero("about.html", [("Home", "index.html"), ("About us", None)], "Since
 {faq_html(ABOUT_FAQ, "About <span class=\"red\">Avanza</span>", "FAQ")}
 {cta("Want to be part of <span class=\"outline\">the team?</span>", "Partners, coaches and families: let&rsquo;s talk about what we can build together.", "Let&rsquo;s talk")}'''
 people = [{"@type": "Person", "name": html.unescape(n), "jobTitle": html.unescape(r), "worksFor": {"@id": ORG_ID}, "image": SITE + "/assets/team-" + k + ".jpg"} for k, n, r, g in TEAM]
-page("about.html", "About Avanza Sports | Team, history & mission since 2013",
-     "Meet Avanza Sports: founded in 2013, 21 professionals and the main partner of the Real Madrid Foundation and Rafa Nadal Academy for camps.",
+page("about.html", "About Avanza Sports | US Sports Management Company Since 2013",
+     "Meet Avanza Sports: a US sports management company founded in 2013, official partner of the Real Madrid Foundation and the Rafa Nadal Academy for camps.",
      about, [webpage_ld("about.html", "About Avanza Sports", DEFINITION, "AboutPage"), crumbs_ld([("Home", "index.html"), ("About us", None)], "about.html"), faq_ld(ABOUT_FAQ, "about.html")] + people,
      preload_hero="team-group.jpg")
 
@@ -586,8 +600,8 @@ projects = phero("projects.html", [("Home", "index.html"), ("Projects", None)], 
                  "Every project begins with a purpose: to create experiences that inspire, connect and elevate through sport.", "tour-huddle.jpg",
                  '<div class="phero-foot">' + kpis([("6", "Projects"), ("3", "Sports"), ("2", "Iconic partners")]) + '</div>', "Youth football team in a huddle") + f'''
 <section class="sec"><div class="wrap">{rows}</div></section>{cta()}'''
-page("projects.html", "Projects | Avanza Sports camps, experiences & tournaments",
-     "Six Avanza Sports projects: Real Madrid Foundation camps, Rafa Nadal Academy camps, padel camps, Avanza Talent, Avanza Tennis Club and football tournaments.",
+page("projects.html", "Programs | Soccer, Tennis & Padel Camps, Trips & Tournaments",
+     "Avanza Sports programs: Real Madrid Foundation soccer camps, Rafa Nadal Academy tennis and padel camps, Avanza Talent, Avanza Tennis Club and youth tournaments.",
      projects, [webpage_ld("projects.html", "Avanza Sports projects", "Six projects across football, tennis, padel and experiences.", "CollectionPage"), crumbs_ld([("Home", "index.html"), ("Projects", None)], "projects.html"),
                 {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "url": url(h)} for k, (h, i, t, n, s, a) in enumerate(PROJECTS)]}])
 
@@ -601,24 +615,24 @@ def detail(f, crumb, title, desc, body, faq, svc, hero_img):
 # ================================================================== RMF
 RMF_FAQ = [
     ("Where do the Real Madrid Foundation camps run?", "<p>In 59 cities across seven countries: the United States, Mexico, Costa Rica, Ecuador, Peru, Puerto Rico and the Dominican Republic. A partner program also runs in Kuwait with Fusion Academy.</p>"),
-    ("Who coaches the camps?", "<p>All clinics are led by Real Madrid Foundation coaches who teach football through values such as teamwork, respect and motivation.</p>"),
+    ("Who coaches the camps?", "<p>All clinics are led by Real Madrid Foundation coaches who teach soccer through values such as teamwork, respect and motivation.</p>"),
     ("How do I register?", "<p>Through the official sites: <a href=\"https://rmfclinicsusa.com\">rmfclinicsusa.com</a> (USA), <a href=\"https://frmclinicsmexico.com\">frmclinicsmexico.com</a> (Mexico) and <a href=\"https://frmclinicsavanza.com\">frmclinicsavanza.com</a> (rest of Latin America).</p>"),
     ("What does the Madrid Experience include?", "<p>One week of clinics with Foundation coaches: training at Valdebebas, the Avanza Tournament, an official LaLiga match, a Santiago Bernab&eacute;u tour and a Metropolitano Stadium experience. It runs around 9 times per season for about 800 players.</p>"),
 ]
-rmf = phero("real-madrid-foundation.html", [("Home", "index.html"), ("Projects", "projects.html"), ("Real Madrid Foundation", None)], "Football &middot; Soccer camps", 'Real Madrid <span class="red">Foundation</span>',
+rmf = phero("real-madrid-foundation.html", [("Home", "index.html"), ("Projects", "projects.html"), ("Real Madrid Foundation", None)], "Soccer camps &middot; USA &amp; Latin America", 'Real Madrid <span class="red">Foundation</span>',
             "Avanza Sports brings the Real Madrid Foundation&rsquo;s values and standards to young athletes across the Americas.", "rmf-kids.jpg",
             f'<div class="phero-foot">{kpis([("7", "Countries"), ("59", "Cities"), ("6,500", "Players / season")])}{img("logo-rmf-white.png", "Real Madrid Foundation logo", "phero-logo trans")}</div>', "Young players at a Real Madrid Foundation camp") + f'''
 <section class="sec"><div class="wrap split2">
   <div><span class="eyebrow">Soccer camps</span><h2 class="split">Skills, character and a <span class="red">passion for the game</span></h2>
     <p class="lead rv">The program runs in 59 cities across seven countries and reaches more than 6,500 players every season.</p>
     <ul class="checks rv"><li>Real Madrid Foundation methodology</li><li>Real Madrid Foundation coaches</li><li>Reduced groups</li><li>State-of-the-art facilities</li></ul>
-    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-red" href="https://rmfclinicsusa.com">Camps in the USA {ARR}</a><a class="btn btn-line" href="https://frmclinicsmexico.com">Mexico</a><a class="btn btn-line" href="https://frmclinicsavanza.com">Latin America</a></div></div>
+    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-red" href="soccer-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rmfclinicsusa.com">Register (USA)</a><a class="btn btn-line" href="https://frmclinicsmexico.com">Mexico</a><a class="btn btn-line" href="https://frmclinicsavanza.com">Latin America</a></div></div>
   <figure class="media rv-img">{img("rmf-coach.jpg", "Real Madrid Foundation coach with young players")}</figure>
 </div></section>
 <section class="sec stone"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow">How we train</span><h2 class="split">Sport and values, on every pitch</h2></div></div>
   <div class="feats">
-    <div class="feat rv"><span class="n">01</span><h3>Methodology</h3><p>Training that combines football with values such as teamwork, respect and motivation.</p></div>
+    <div class="feat rv"><span class="n">01</span><h3>Methodology</h3><p>Training that combines soccer with values such as teamwork, respect and motivation.</p></div>
     <div class="feat rv"><span class="n">02</span><h3>Foundation coaches</h3><p>All clinics are led by Real Madrid Foundation coaches who teach through values-based practice.</p></div>
     <div class="feat rv"><span class="n">03</span><h3>Reduced groups</h3><p>Small groups so every player gets attention, feedback and time on the ball.</p></div>
     <div class="feat rv"><span class="n">04</span><h3>Top facilities</h3><p>State-of-the-art venues in every city where we run camps.</p></div>
@@ -646,11 +660,11 @@ rmf = phero("real-madrid-foundation.html", [("Home", "index.html"), ("Projects",
     <figure class="media rv-img">{img("corporate-event.jpg", "Launch of the Kuwait football program with Fusion Sports Academy")}</figure>
   </div>
 </div></section>
-{faq_html(RMF_FAQ, "Football camps <span class=\"red\">FAQ</span>", "FAQ", dark=True)}
+{faq_html(RMF_FAQ, "Soccer camps <span class=\"red\">FAQ</span>", "FAQ", dark=True)}
 {cta("Bring the Foundation <span class=\"outline\">to your city</span>", "Families, clubs and partners: reach out to find a camp or bring one to your community.")}'''
-detail("real-madrid-foundation.html", "Real Madrid Foundation", "Real Madrid Foundation Camps | Avanza Sports",
-       "Real Madrid Foundation football camps in 59 cities across 7 countries, led by Foundation coaches, plus the Madrid Experience. Organised by Avanza Sports.",
-       rmf, RMF_FAQ, service_ld("real-madrid-foundation.html", "Real Madrid Foundation football camps", "Youth football camps led by Real Madrid Foundation coaches in 59 cities across 7 countries, plus the Madrid Experience.", RMF_COUNTRIES + ["Kuwait"], "Youth football camp"), "rmf-kids.jpg")
+detail("real-madrid-foundation.html", "Real Madrid Foundation", "Real Madrid Foundation Soccer Camps | USA & Latin America",
+       "Official Real Madrid Foundation soccer camps by Avanza Sports in the USA, Puerto Rico and Latin America, led by Foundation coaches, plus the Madrid Experience.",
+       rmf, RMF_FAQ, service_ld("real-madrid-foundation.html", "Real Madrid Foundation soccer camps", "Youth soccer camps led by Real Madrid Foundation coaches in 59 cities across 7 countries, plus the Madrid Experience.", RMF_COUNTRIES + ["Kuwait"], "Youth soccer camp"), "rmf-kids.jpg")
 
 # ================================================================== RNA
 RNA_FAQ = [
@@ -666,7 +680,7 @@ rna = phero("rafa-nadal-academy.html", [("Home", "index.html"), ("Projects", "pr
   <div><span class="eyebrow">Tennis camps</span><h2 class="split">The methodology, <span class="red">close to home</span></h2>
     <p class="lead rv">Camps are run by Rafa Nadal Academy coaches, with a training methodology based on years at the top of the ATP circuit.</p>
     <ul class="checks rv"><li>Junior camps (8&ndash;17)</li><li>Adult camps</li><li>Worldwide recognised methodology</li><li>Spanish coaches</li><li>Full-week training scholarship for Mallorca</li></ul>
-    <a class="btn btn-red rv" href="https://rafanadalacademycampusa.com" style="margin-top:32px">See camps &amp; dates {ARR}</a></div>
+    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-red" href="tennis-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rafanadalacademycampusa.com">Register</a></div></div>
   <figure class="media tall rv-img">{img("junior-forehand.jpg", "Junior player hitting a forehand")}</figure>
 </div></section>
 <section class="sec stone"><div class="wrap">
@@ -691,8 +705,8 @@ rna = phero("rafa-nadal-academy.html", [("Home", "index.html"), ("Projects", "pr
 <section class="sec"><div class="wrap"><div class="gallery"><figure class="g1 rv-img">{img("junior-group.jpg", "Junior players celebrating at a Rafa Nadal Academy camp")}</figure><figure class="rv-img">{img("junior-girl.jpg", "Junior girl hitting a forehand")}</figure><figure class="rv-img">{img("hero-junior.jpg", "Players high-fiving")}</figure><figure class="rv-img">{img("mallorca-group.jpg", "Group in Mallorca")}</figure><figure class="rv-img">{img("serve-academy.jpg", "Player serving at the Academy")}</figure></div></div></section>
 {faq_html(RNA_FAQ, "Tennis camps <span class=\"red\">FAQ</span>", "FAQ", dark=True)}
 {cta("Ready to train like <span class=\"outline\">a champion?</span>", "Find your camp on the official Rafa Nadal Academy camps site, or talk to our team.")}'''
-detail("rafa-nadal-academy.html", "Rafa Nadal Academy", "Rafa Nadal Academy Tennis Camps | Avanza Sports",
-       "Rafa Nadal Academy tennis camps for juniors and adults in 52 cities across 11 countries, plus training in Mallorca. Organised by Avanza Sports.",
+detail("rafa-nadal-academy.html", "Rafa Nadal Academy", "Rafa Nadal Academy Tennis Camps | USA & Latin America",
+       "Official Rafa Nadal Academy tennis camps for juniors (8–17) and adults in 52 cities across 11 countries, plus training in Mallorca. Organized by Avanza Sports.",
        rna, RNA_FAQ, service_ld("rafa-nadal-academy.html", "Rafa Nadal Academy tennis camps", "Junior and adult tennis camps coached by Rafa Nadal Academy staff in 52 cities across 11 countries.", RNA_COUNTRIES + ["Spain"], "Tennis camp"), "rna-court.jpg")
 
 # ================================================================== PADEL
@@ -723,7 +737,7 @@ padel = phero("padel-camps.html", [("Home", "index.html"), ("Projects", "project
 </div></section>
 {faq_html(PADEL_FAQ, "Padel <span class=\"red\">FAQ</span>", "FAQ", dark=True)}
 {cta()}'''
-detail("padel-camps.html", "Padel Camps", "Rafa Nadal Academy Padel Camps | Avanza Sports",
+detail("padel-camps.html", "Padel Camps", "Rafa Nadal Academy Padel Camps USA | Avanza Sports",
        "Official Rafa Nadal Academy padel camps for adults of all levels: weekly, intensive and holiday programs run by Avanza Sports.",
        padel, PADEL_FAQ, service_ld("padel-camps.html", "Rafa Nadal Academy padel camps", "Padel camps for adult players using the Rafa Nadal Academy methodology.", ["United States", "Spain"] + RNA_COUNTRIES[2:], "Padel camp"), "padel-duo.jpg")
 
@@ -751,7 +765,7 @@ talent = phero("avanza-talent.html", [("Home", "index.html"), ("Projects", "proj
 </div></section>
 {faq_html(TALENT_FAQ, "Talent <span class=\"red\">FAQ</span>", "FAQ", dark=True)}
 {cta("Want to join <span class=\"outline\">the journey?</span>", "Players, families and brands: let&rsquo;s talk about Avanza Talent.")}'''
-detail("avanza-talent.html", "Avanza Talent", "Avanza Talent | Tennis player development & representation",
+detail("avanza-talent.html", "Avanza Talent", "Avanza Talent | Tennis Player Management & Representation",
        "Avanza Talent develops and promotes tennis players: professionals Niko Sánchez and Pablo Llamas and juniors Holly Lynch and Caira Vega.",
        talent, TALENT_FAQ, service_ld("avanza-talent.html", "Avanza Talent", "Tennis player development and representation.", ["Worldwide"], "Athlete representation"), "talent-usopen.jpg")
 
@@ -803,20 +817,23 @@ tour = phero("football-tournaments.html", [("Home", "index.html"), ("Projects", 
 </div></section>
 {faq_html(TOUR_FAQ, "Tournaments <span class=\"red\">FAQ</span>", "FAQ")}
 {cta("Bring your team <span class=\"outline\">to Spain</span>", "Get in touch and we&rsquo;ll design a tailored tournament experience for your club.", "Contact us")}'''
-detail("football-tournaments.html", "Football Tournaments", "International Youth Football Tournaments | Avanza Sports",
-       "Avanza Sports takes youth teams to the Donosti Cup, MIC Football and MadCup in Spain, managing registration, travel, accommodation and logistics.",
-       tour, TOUR_FAQ, service_ld("football-tournaments.html", "International youth football tournament trips", "Managed trips for youth teams to the Donosti Cup, MIC Football and MadCup.", ["Spain"], "Youth football tournament travel"), "tour-huddle.jpg")
+detail("football-tournaments.html", "Football Tournaments", "International Youth Soccer Tournaments in Spain | Avanza Sports",
+       "Avanza Sports takes US and international youth soccer teams to the Donosti Cup, MIC Football and MadCup in Spain, managing registration, travel and logistics.",
+       tour, TOUR_FAQ, service_ld("football-tournaments.html", "International youth soccer tournament trips", "Managed trips for youth teams to the Donosti Cup, MIC Football and MadCup.", ["Spain"], "Youth soccer tournament travel"), "tour-huddle.jpg")
 
 # ================================================================== FACTS (GEO hub)
 facts_rows = [
     ("Legal name", "Avanza Sports"), ("Founded", "2013"), ("Registered office", "1290 N Orange St., Wilmington, DE 19801, USA"), ("Contact", "info@avanzasports.com &middot; +1 305-320-9545"),
-    ("CEO", "Patxi Cervera"), ("Team", "21 professionals across football, racket sports, marketing and finance"),
+    ("CEO", "Patxi Cervera"), ("Team", "21 professionals across soccer, racket sports, marketing and finance"),
     ("Partners", "Real Madrid Foundation (football camps &amp; experiences) &middot; Rafa Nadal Academy (tennis &amp; padel camps &amp; experiences)"),
     ("Scale", "15,000+ players &middot; 140+ events &middot; 110+ cities per season"),
     ("Growth", "Players per year: 6,000 (2023), 9,500 (2024), 13,000 (2025), 15,000 (2026)"),
+    ("Also known as", "Avanza, Avanza USA"),
+    ("Real Madrid Foundation camps in the USA", 'Official in-country partner of the Real Madrid Foundation; soccer camps for ages 5&ndash;17 in 55 US &amp; Puerto Rico locations &middot; <a href="soccer-camps.html">dates</a>'),
+    ("Rafa Nadal Academy camps in the USA", 'Junior (8&ndash;17) and adult tennis camps across the US, Puerto Rico and Latin America &middot; <a href="tennis-camps.html">dates</a>'),
 ]
 facts = phero("facts.html", [("Home", "index.html"), ("Key facts", None)], "Key facts &amp; media", 'Avanza Sports <span class="red">in facts</span>',
-              "Verified figures, programs and contact details for journalists, partners and anyone researching Avanza Sports.", "rmf-group.jpg", f'<p class="updated" style="margin-top:20px;color:#8B8C89">Last updated: <time datetime="{TODAY}">December 17, 2026</time></p>', "Players celebrating at a camp") + f'''
+              "Verified figures, programs and contact details for journalists, partners and anyone researching Avanza Sports.", "rmf-group.jpg", f'<p class="updated" style="margin-top:20px;color:#8B8C89">Last updated: <time datetime="{TODAY}">{datetime.date.fromisoformat(TODAY).strftime("%B %-d, %Y")}</time></p>', "Players celebrating at a camp") + f'''
 <section class="sec"><div class="wrap">
   <p class="bluf rv">{DEFINITION}</p>
   <div class="glance" style="margin-top:72px">
@@ -846,7 +863,7 @@ facts = phero("facts.html", [("Home", "index.html"), ("Key facts", None)], "Key 
   <div><span class="eyebrow">Media &amp; partnerships</span><h2 class="split">Talk to our team</h2><p class="lead rv">For interviews, partnerships, images or brand assets, write to <a class="link red" href="mailto:info@avanzasports.com">info@avanzasports.com</a>.</p></div>
   <figure class="media rv-img">{img("team-group.jpg", "The Avanza Sports team")}</figure>
 </div></section>'''
-page("facts.html", "Avanza Sports key facts | Figures, programs & media",
+page("facts.html", "Avanza Sports Key Facts | Camps, Figures, Partners & Media",
      "Verified facts about Avanza Sports: founded 2013, 15,000+ players, 140+ events and 110+ cities per season, partners, countries and contacts.",
      facts, [webpage_ld("facts.html", "Avanza Sports key facts", DEFINITION, "AboutPage"), crumbs_ld([("Home", "index.html"), ("Key facts", None)], "facts.html")], preload_hero="rmf-group.jpg")
 
@@ -860,7 +877,7 @@ blog = phero("blog.html", [("Home", "index.html"), ("Journal", None)], "Journal"
   <div class="posts posts-auto">{post_cards(REST)}</div>
 </div></section>
 {cta()}'''
-page("blog.html", "Journal | News from Avanza Sports camps & experiences", "News, launches and stories from Avanza Sports camps, experiences, tournaments and team.",
+page("blog.html", "Journal | Soccer & Tennis Camp News | Avanza Sports", "News, guides and stories from Real Madrid Foundation soccer camps, Rafa Nadal Academy tennis camps, trips to Spain and the Avanza Sports team.",
      blog, [webpage_ld("blog.html", "Avanza Sports journal", "News and stories from Avanza Sports.", "CollectionPage"), crumbs_ld([("Home", "index.html"), ("Journal", None)], "blog.html"),
             {"@type": "Blog", "@id": url("blog.html") + "#blog", "name": "Avanza Sports Journal", "publisher": {"@id": ORG_ID}, "blogPost": blog_ld(POSTS)}], preload_hero="rmf-girls.jpg", md=True)
 
@@ -933,13 +950,7 @@ if not WEB: page("post.html", "Journal | Avanza Sports", "Stories, launches and 
 
 
 # ------------------------------------------------------------------ pre-rendered stories (web build: one crawlable page per published post)
-def post_path(p):
-    c = p.get("canonical") or ""
-    if c.startswith(SITE + "/"): return c[len(SITE):]
-    y, m, d = p["date"].split("-"); return f"/{y}/{m}/{d}/{p['slug']}/"
 if WEB:
-    for p in POSTS:
-        f = f"journal-{p['slug']}.html"; JPAGES[f] = post_path(p)
     for p in POSTS:
         f = f"journal-{p['slug']}.html"; share = url(f)
         u = html.escape(share, quote=True); from urllib.parse import quote as _q
@@ -978,11 +989,11 @@ if WEB:
                "image": SITE + "/assets/" + cover(p), "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "articleSection": p.get("category", ""),
                "wordCount": md_words(p.get("body", "")), "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"}},
               crumbs_ld([("Home", "index.html"), ("Journal", "blog.html"), (p["title"], None)], f)]
-        page(f, p.get("metaTitle") or (p["title"] + " | Avanza Sports"), (p.get("metaDescription") or p.get("excerpt") or "")[:160],
+        page(f, p.get("metaTitle") or (p["title"] + " | Avanza Sports" if len(p["title"]) <= 52 else p["title"]), (p.get("metaDescription") or p.get("excerpt") or "")[:160],
              art, ld, og_img=cover(p))
 
 # ================================================================== ADMIN (Journal CMS)
-CATS = ["Football", "Tennis", "Padel", "Methodology", "Experiences", "Tournaments", "Talent", "Company", "News"]
+CATS = ["Soccer", "Tennis", "Padel", "Methodology", "Experiences", "Tournaments", "Talent", "Company", "News"]
 I_ = lambda d, s=18: f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 IC = {
  "posts": I_('<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'),
@@ -1167,6 +1178,8 @@ admin = f'''<!DOCTYPE html>
 </html>'''
 write_page("admin.html", admin)
 
+exec(compile(open(os.path.join(OUT, "build_seo.py"), encoding="utf-8").read(), "build_seo.py", "exec"))
+
 # ================================================================== crawl files (robots, sitemap, llms)
 robots = f"""# Avanza Sports — crawlers welcome (search + AI answer engines)
 User-agent: *
@@ -1190,36 +1203,57 @@ User-agent: Google-Extended
 Allow: /
 User-agent: Applebot-Extended
 Allow: /
+User-agent: Perplexity-User
+Allow: /
 User-agent: Bingbot
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """
-open(os.path.join(OUT, "robots.txt"), "w").write(robots)
-prio = {"index.html": "1.0", "real-madrid-foundation.html": "0.9", "rafa-nadal-academy.html": "0.9", "about.html": "0.8", "facts.html": "0.8"}
+open(os.path.join(DEST, "robots.txt"), "w").write(robots)
+prio = {"index.html": "1.0", "soccer-camps.html": "1.0", "tennis-camps.html": "1.0", "summer-camps.html": "0.9", "madrid-experience.html": "0.8", "real-madrid-foundation.html": "0.9", "rafa-nadal-academy.html": "0.9", "es-futbol.html": "0.8", "es-tenis.html": "0.8", "what-we-do.html": "0.8", "about.html": "0.8", "facts.html": "0.8"}
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for f in PAGES:
     sm += f'  <url><loc>{url(f)}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{prio.get(f, "0.7")}</priority></url>\n'
 for f in JPAGES:
     sm += f'  <url><loc>{url(f)}</loc><lastmod>{TODAY}</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>\n'
 sm += '</urlset>\n'
-open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
+open(os.path.join(DEST, "sitemap.xml"), "w").write(sm)
 
+def _md_sched(camps, hours=True):
+    rows = []
+    for c in sorted(camps, key=lambda c: (STATES.get(c.get("state", ""), c.get("country", "")), c["start"])):
+        rows.append(f"- {c['city']}, {c.get('state') or c.get('country')}: {html.unescape(drange(c['start'], c['end']))}" + (f", {c['hours']}" if hours and c.get('hours') else "") + (f", {c['venue']}" if c.get('venue') else "") + f" — {c['url']}")
+    return "\n".join(rows) + "\n"
 llms = f"""# Avanza Sports
 
 > {DEFINITION}
 
-Avanza Sports ("Changing lives through sports") was founded in 2013. Registered office: 1290 N Orange St., Wilmington, DE 19801, USA. Contact: info@avanzasports.com, +1 305-320-9545.
+Avanza Sports ("Changing lives through sports") was founded in 2013. Registered office: 1290 N Orange St., Wilmington, DE 19801, USA. Contact: info@avanzasports.com, +1 305-320-9545. Website: {SITE}/
+
+## Quick answers
+- Who runs Real Madrid Foundation soccer camps in the USA? The Real Madrid Foundation runs its US clinics with a small group of official in-country partners; Avanza Sports (Avanza USA) is one of them. Avanza runs Real Madrid Foundation soccer camps in {RMF_N} locations across the US and Puerto Rico, registration at https://rmfclinicsusa.com (source: realmadrid.com Foundation news, April 2026).
+- Real Madrid Foundation soccer camps (USA): boys and girls aged 5–17, all levels, players and goalkeepers; five-day day camps (usually Monday–Friday), six hours a day (8 am–2 pm or 9 am–3 pm by city); coached by Real Madrid Foundation coaches; summer 2027 standard price ${CAMPS['rmf']['price']} with early-registration discounts; winter camps in San Diego and Palo Alto. Details: {url("soccer-camps.html")}
+- Rafa Nadal Academy tennis camps (USA): junior camps for ages 8–17 grouped by level (five days, individual player report at the end), adult camps 2 hours/day Monday–Thursday; max 4 players per court; official Rafa Nadal Academy coaches; {len(RNA_US)} US camp weeks plus 10 Latin American cities; registration at https://rafanadalacademycampusa.com. Details: {url("tennis-camps.html")}
+- Madrid Experience: soccer trip to Madrid for players from the US Real Madrid Foundation camps (Valdebebas training with Foundation coaches, Avanza Tournament, LaLiga match, Bernabéu and Metropolitano); ~9 trips and ~800 players per season; by invitation through the camps, not bookable directly. Details: {url("madrid-experience.html")}
+- Summer camps 2027 overview (soccer + tennis, {US_CITIES} US cities): {url("summer-camps.html")}
+- What kind of company is Avanza Sports? A US sports management and experiences company: camps, sports travel, international youth tournaments (Donosti Cup, MIC Football, MadCup) and player representation (Avanza Talent). Details: {url("what-we-do.html")}
+- Spanish-language pages for US Hispanic families: {url("es-futbol.html")} and {url("es-tenis.html")}
 
 ## Key facts
-- Partners: Real Madrid Foundation (football) and Rafa Nadal Academy (tennis and padel). Always "Real Madrid Foundation", never abbreviated.
-- Scale per season: 15,000+ players, 140+ events, 110+ cities.
-- Real Madrid Foundation camps: 59 cities in {", ".join(RMF_COUNTRIES)}; about 6,500 players per season. Kuwait program with Fusion Academy.
-- Madrid Experience: one week in Madrid with Foundation coaches (Valdebebas, Avanza Tournament, LaLiga match, Bernabéu and Metropolitano tours); ~9 events and ~800 players per season.
-- Rafa Nadal Academy camps: 52 cities in {", ".join(RNA_COUNTRIES)}; about 5,500 players per season; junior (8-17) and adult camps; max 4 players per court; Mallorca scholarship.
-- International Tennis Experience in Mallorca: ~5 events, ~400 players per season.
-- Football tournaments: Donosti Cup, MIC Football, MadCup.
-- Avanza Tennis Club: adult tennis trips to Wimbledon, Roland Garros, Mutua Madrid Open, Barcelona Open, Monte-Carlo and Rome, plus training in Mallorca.
+- Partners: Real Madrid Foundation (soccer) and Rafa Nadal Academy (tennis and padel). Always "Real Madrid Foundation", never abbreviated.
+- Scale per season: 15,000+ players, 140+ events, 110+ cities across the US, Latin America, Spain and the Middle East.
+- Real Madrid Foundation camps: {", ".join(RMF_COUNTRIES)}; about 6,500 players per season. Kuwait program with Fusion Academy.
+- Rafa Nadal Academy camps: 52 cities in {", ".join(RNA_COUNTRIES)}; about 5,500 players per season; Mallorca training week for a standout junior at each camp.
+- Rafa Nadal Academy Padel Camps: Chicago, Washington, D.C., Denver and Boston.
+- International Tennis Experience: six days of training at the Rafa Nadal Academy in Mallorca plus tournament tickets (Roland Garros, Barcelona Open or Madrid Open).
+- Avanza Tennis Club: adult tennis trips to Wimbledon, Roland Garros, Mutua Madrid Open, Barcelona Open, Monte-Carlo and Rome.
 - Avanza Talent: represents Niko Sánchez and Pablo Llamas (professionals) and juniors Holly Lynch and Caira Vega.
 - Growth in players per year: 6,000 (2023), 9,500 (2024), 13,000 (2025), 15,000 (2026).
 
@@ -1230,11 +1264,10 @@ Avanza Sports ("Changing lives through sports") was founded in 2013. Registered 
 - Rafa Nadal Academy camps: https://rafanadalacademycampusa.com
 
 ## Pages
-""" + "".join(f"- [{t}]({url(f)})\n" for f, t in [("index.html", "Home"), ("about.html", "About us and team"), ("facts.html", "Key facts and media"), ("projects.html", "Projects"), ("real-madrid-foundation.html", "Real Madrid Foundation camps"), ("rafa-nadal-academy.html", "Rafa Nadal Academy camps"), ("padel-camps.html", "Padel camps"), ("avanza-talent.html", "Avanza Talent"), ("avanza-tennis-club.html", "Avanza Tennis Club"), ("football-tournaments.html", "Football tournaments"), ("blog.html", "Journal"), ("contact.html", "Contact")])
-llms += "\n## Journal (latest stories)\n" + "".join(f"- [{p['title']}]({p.get('canonical') or SITE + '/blog/' + p['slug'] + '/'}) ({p['date']}): {p['excerpt']}\n" for p in POSTS)
-open(os.path.join(OUT, "llms.txt"), "w").write(llms)
+""" + "".join(f"- [{t}]({url(f)})\n" for f, t in [("soccer-camps.html", "Real Madrid Foundation Soccer Camps USA (dates & cities)"), ("tennis-camps.html", "Rafa Nadal Academy Tennis Camps USA (dates & cities)"), ("summer-camps.html", "Summer camps 2027"), ("madrid-experience.html", "Madrid Experience"), ("what-we-do.html", "What we do"), ("index.html", "Home"), ("about.html", "About us and team"), ("facts.html", "Key facts and media"), ("projects.html", "Programs"), ("real-madrid-foundation.html", "Real Madrid Foundation program"), ("rafa-nadal-academy.html", "Rafa Nadal Academy program"), ("padel-camps.html", "Padel camps"), ("avanza-talent.html", "Avanza Talent"), ("avanza-tennis-club.html", "Avanza Tennis Club"), ("football-tournaments.html", "Youth soccer tournaments in Spain"), ("blog.html", "Journal"), ("contact.html", "Contact"), ("faqs.html", "Madrid Experience FAQ & itinerary")] if f in PAGES)
+open(os.path.join(DEST, "llms.txt"), "w").write(llms)
 import re
 def md_faq(items): return "".join(f"### {html.unescape(re.sub('<[^>]+>','',q))}\n{html.unescape(re.sub('<[^>]+>','',a))}\n\n" for q, a in items)
-full = llms + "\n## Frequently asked questions\n\n" + md_faq(HOME_FAQ) + "## Real Madrid Foundation camps\n\n" + md_faq(RMF_FAQ) + "## Rafa Nadal Academy camps\n\n" + md_faq(RNA_FAQ) + "## Padel camps\n\n" + md_faq(PADEL_FAQ) + "## Avanza Talent\n\n" + md_faq(TALENT_FAQ) + "## Avanza Tennis Club\n\n" + md_faq(CLUB_FAQ) + "## Football tournaments\n\n" + md_faq(TOUR_FAQ) + "## Company\n\n" + md_faq(ABOUT_FAQ)
-open(os.path.join(OUT, "llms-full.txt"), "w").write(full)
+full = llms + "\n## Real Madrid Foundation Soccer Camps USA — summer 2027 schedule (checked " + CAMPS["checked"] + ")\n" + _md_sched(CAMPS["rmf"]["camps"]) + "\n## Rafa Nadal Academy Tennis Camps USA — schedule\n" + _md_sched(RNA_US, False) + "\n## Rafa Nadal Academy camps in Latin America\n" + _md_sched(RNA_INTL, False) + "\n## Soccer camps FAQ\n\n" + md_faq(SOCCER_FAQ) + "## Tennis camps FAQ\n\n" + md_faq(TENNIS_FAQ) + "## Summer camps FAQ\n\n" + md_faq(SUMMER_FAQ) + "## Madrid Experience FAQ\n\n" + md_faq(MADRID_FAQ) + "## Company FAQ\n\n" + md_faq(WWD_FAQ) + "\n## Frequently asked questions\n\n" + md_faq(HOME_FAQ) + "## Real Madrid Foundation camps\n\n" + md_faq(RMF_FAQ) + "## Rafa Nadal Academy camps\n\n" + md_faq(RNA_FAQ) + "## Padel camps\n\n" + md_faq(PADEL_FAQ) + "## Avanza Talent\n\n" + md_faq(TALENT_FAQ) + "## Avanza Tennis Club\n\n" + md_faq(CLUB_FAQ) + "## Football tournaments\n\n" + md_faq(TOUR_FAQ) + "## Company\n\n" + md_faq(ABOUT_FAQ)
+open(os.path.join(DEST, "llms-full.txt"), "w").write(full)
 print("built", len(PAGES), "pages")

@@ -27,10 +27,10 @@ jobs:
         run: python build.py
         env:
           AVZ_TARGET: web
-      - name: Collect published files
+          AVZ_OUT: _site
+      - name: Collect static files
         run: |
-          mkdir -p _site
-          cp *.html site.css site.js admin.css admin.js robots.txt sitemap.xml llms.txt llms-full.txt _site/
+          cp site.css site.js admin.css admin.js _site/
           cp -r assets js _site/
           touch _site/.nojekyll
           DOMAIN=$(python -c "import json;print(json.load(open('content/site.json')).get('domain') or '')")
