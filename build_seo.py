@@ -397,17 +397,23 @@ for slug, (t, d) in LEGACY_META.items():
 
 # ================================================================== 404 + redirects for retired WordPress URLs (web build)
 if WEB:
-    nf = f'''<section class="phero phero-sm"><div class="wrap on-dark"><span class="eyebrow">Error 404</span><h1>This page has moved</h1>
-<p class="lead">The page you are looking for doesn&rsquo;t exist or has a new address. These are the most visited pages:</p>
+    nf = f'''<section class="phero phero-sm"><div class="wrap on-dark"><span class="eyebrow">Error 404</span><h1>Page not found</h1>
+<p class="lead">We couldn&rsquo;t find this page. These are the most visited pages:</p>
 <div class="btns" style="margin-top:28px"><a class="btn btn-red" href="soccer-camps.html">Soccer camps {ARR}</a><a class="btn btn-ghost" href="tennis-camps.html">Tennis camps</a><a class="btn btn-ghost" href="index.html">Home</a></div></div></section>'''
     XPAGES["404.html"] = "/404.html"
-    page("404.html", "Page not found | Avanza Sports", "This page has moved. Find Real Madrid Foundation soccer camps and Rafa Nadal Academy tennis camps in the USA.", nf, [], robots="noindex, follow")
+    page("404.html", "Page not found | Avanza Sports", "Page not found. Find Real Madrid Foundation soccer camps and Rafa Nadal Academy tennis camps in the USA.", nf, [], robots="noindex, follow")
     REDIRECTS = {"/category/soccer/": "soccer-camps/", "/category/tennis/": "tennis-camps/", "/category/experience/": "journals/", "/category/avanza-sports/": "journals/",
                  "/arrox-header/header-style-08-portfolios-variation/": "./", "/arrox-header/default-header/": "./", "/arrox-footer/footer-layout-03-marketing-agency/": "./",
                  "/arrox-offcanvas/arrox-offcanvas/": "./", "/blog/": "journals/", "/journal/": "journals/", "/soccer-camp/": "soccer-camps/", "/tennis-camp/": "tennis-camps/"}
+    # old flat .html addresses (first provisional version, bookmarks, cached pages) -> clean URLs without extension
+    for _f in list(PAGES) + list(JPAGES):
+        if _f != "index.html": REDIRECTS["/" + _f] = rel(_f)
+    REDIRECTS.update({"/admin.html": "admin/", "/post.html": "journals/", "/index.html": "./"})
     for old, new in REDIRECTS.items():
         target = SITE + "/" + ("" if new == "./" else new)
         doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="{BASE}"><title>Redirecting…</title><meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={BASE}{'' if new == './' else new}"><script>location.replace(document.querySelector('base').href + {json.dumps('' if new == './' else new)});</script></head>
-<body><p>This page has moved: <a href="{new}">{target}</a></p></body></html>'''
-        fp = os.path.join(DEST, old.strip("/"), "index.html"); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, "w").write(doc)
+<body><p>Redirecting to <a href="{new}">{target}</a></p></body></html>'''
+        fp = os.path.join(DEST, old.strip("/")) if old.endswith(".html") else os.path.join(DEST, old.strip("/"), "index.html")
+        if old == "/index.html": continue
+        os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, "w").write(doc)
