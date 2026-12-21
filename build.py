@@ -32,7 +32,7 @@ FILM_VIDEO = (f'<video class="film-video" autoplay muted loop playsinline preloa
 SITE = "https://avanzasports.com"
 TODAY = (datetime.date.today() if WEB else datetime.date(2026, 12, 17)).isoformat()
 ORG_ID = SITE + "/#organization"
-LOGO = SITE + "/wp-content/uploads/2025/09/avanza-logo.png"
+LOGO = SITE + "/assets/brand/avanza-logo-vertical-color.png"
 
 # canonical URLs keep the live site's paths so existing rankings carry over
 PAGES = {
@@ -212,8 +212,9 @@ def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/assets/{og_img}">
-<link rel="icon" href="assets/symbol-red.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/symbol-red.png">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/clash-600.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,7 +231,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-head"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="Avanza Sports — home">{img("logo-h-white.png", "Avanza Sports", lazy=False)}</a>
+  <a class="logo" href="index.html" aria-label="Avanza Sports — home">{img("brand/avanza-logo-white.png", "Avanza Sports", lazy=False)}</a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <div class="head-r">
     <a class="btn btn-red" href="contact.html" data-cursor="Talk">Let&rsquo;s talk {ARR}</a>
@@ -242,7 +243,7 @@ def header(active):
 FOOTER = f'''<footer class="site-foot"><div class="wrap">
   <div class="f-grid">
     <div class="f-brand">
-      {img("logo-h-white.png", "Avanza Sports")}
+      {img("brand/avanza-logo-white.png", "Avanza Sports")}
       <p>Official Real Madrid Foundation soccer camps and Rafa Nadal Academy tennis camps across the United States, Latin America and Spain. Changing lives through sports since 2013.</p>
       <form class="news" aria-label="Newsletter" data-to="{FORM_TO}"><label class="sr-only" for="nl">Email address</label><input id="nl" type="email" name="email" required placeholder="Your email" autocomplete="email"><button type="submit">Subscribe</button></form>
       <p class="news-note">By subscribing you agree with our Privacy Policy.</p>
@@ -261,7 +262,7 @@ FOOTER = f'''<footer class="site-foot"><div class="wrap">
 
 def page(f, title, desc, body, graph, loader=False, og_img="og-image.jpg", preload_hero=None, robots=None, md=False, lang="en-US", alts=None):
     ld = [dict(ORG), {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Avanza Sports", "publisher": {"@id": ORG_ID}, "inLanguage": "en"}] + graph
-    load = ('<div class="loader" aria-hidden="true"><img class="lg" src="assets/symbol-red.png" alt="" width="317" height="300">'
+    load = ('<div class="loader" aria-hidden="true"><img class="lg" src="assets/brand/avanza-symbol-white.png" alt="" width="347" height="331">'
             '<div><div class="count"><b>00</b><small>Changing lives through sports</small></div><div class="bar"><i></i></div></div></div>') if loader else ""
     doc = f'''{head(f, title, desc, ld, og_img, preload_hero, lang=lang, alts=alts, **({"robots": robots} if robots else ({} if (INDEXABLE or not WEB) else {"robots": "noindex, follow"})))}
 <body>
@@ -925,7 +926,7 @@ post_page = f'''<div class="art-draft" hidden>Draft preview &middot; only editor
     <div class="art-meta"><span class="chip" data-f="category">Journal</span><time data-f="date"></time><span data-f="read"></span></div>
     <h1 data-f="title">Loading story&hellip;</h1>
     <p class="lead" data-f="excerpt"></p>
-    <div class="art-by">{img("symbol-red.png", "", lazy=False)}<div><b data-f="author">Avanza Sports</b><span>Changing lives through sports</span></div></div>
+    <div class="art-by">{img("brand/avanza-symbol-white.png", "", lazy=False)}<div><b data-f="author">Avanza Sports</b><span>Changing lives through sports</span></div></div>
   </div></header>
   <div class="wrap art-cover"><figure><img data-f="cover" src="assets/og-image.jpg" alt="" width="1600" height="800" decoding="async"></figure></div>
   <div class="wrap art-layout">
@@ -965,7 +966,7 @@ if WEB:
     <div class="art-meta"><span class="chip">{esc(p.get("category") or "Journal")}</span><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><span>{mins} min read</span></div>
     <h1 id="art-h">{esc(p["title"])}</h1>
     {f'<p class="lead">{esc(p["excerpt"])}</p>' if p.get("excerpt") else ""}
-    <div class="art-by">{img("symbol-red.png", "", lazy=False)}<div><b>{esc(p.get("author") or "Avanza Sports")}</b><span>Changing lives through sports</span></div></div>
+    <div class="art-by">{img("brand/avanza-symbol-white.png", "", lazy=False)}<div><b>{esc(p.get("author") or "Avanza Sports")}</b><span>Changing lives through sports</span></div></div>
   </div></header>
   <div class="wrap art-cover"><figure>{img(cover(p), p.get("coverAlt", ""), lazy=False)}</figure></div>
   <div class="wrap art-layout">
@@ -1014,7 +1015,9 @@ admin = f'''<!DOCTYPE html>
 <title>Journal CMS &middot; Avanza Sports</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0B">
-<link rel="icon" href="assets/symbol-red.png" type="image/png">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/clash-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1024,7 +1027,7 @@ admin = f'''<!DOCTYPE html>
 <body class="cms" data-repo="{GH_REPO}" data-branch="main" data-target="{TARGET}">
 <div class="cms-gate" id="gate">
   <div class="gate-card">
-    <img src="assets/symbol-red.png" alt="" width="60" height="57">
+    <img src="assets/brand/avanza-symbol-white.png" alt="" width="60" height="57">
     <span class="eyebrow">Journal CMS</span>
     <h1 id="gate-t">Conectando&hellip;</h1>
     <p id="gate-p">Comprobando tu acceso de editor.</p>
@@ -1048,7 +1051,7 @@ admin = f'''<!DOCTYPE html>
 
 <div class="cms-app" id="app" hidden>
   <aside class="cms-side">
-    <a class="cms-brand" href="index.html" aria-label="Avanza Sports">{img("logo-h-white.png", "Avanza Sports", lazy=False)}</a>
+    <a class="cms-brand" href="index.html" aria-label="Avanza Sports">{img("brand/avanza-logo-white.png", "Avanza Sports", lazy=False)}</a>
     <span class="cms-tag">Journal CMS</span>
     <nav class="cms-nav" aria-label="CMS">
       <button type="button" data-view="list" class="on">{IC["posts"]}<span>Entradas</span><em id="nav-count">0</em></button>

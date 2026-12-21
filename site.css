@@ -89,7 +89,8 @@ html.no-loader .loader{display:none}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
 .site-head.scrolled{background:rgba(10,10,11,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
 .site-head.hide{transform:translateY(-100%)}
-.logo img{height:38px;width:auto}
+.logo img{height:58px;width:auto}
+@media (max-width:700px){.logo img{height:48px}}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{position:relative;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:999px;color:rgba(255,255,255,.86);transition:color .2s}
 .nav a:hover,.nav a[aria-current]{color:#fff}
@@ -451,7 +452,7 @@ html.no-js .rv,html.no-js .split .w > span{opacity:1;transform:none}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:11px}
 .f-grid a{text-decoration:none;color:#C2C3C0;transition:color .2s}
 .f-grid a:hover{color:#fff}
-.f-brand img{height:42px;width:auto;margin-bottom:22px}
+.f-brand img{height:66px;width:auto;margin-bottom:24px}
 .f-brand p{max-width:360px;font-size:15px}
 .news{display:flex;gap:8px;margin-top:24px;max-width:420px}
 .news input{flex:1;min-width:0;height:54px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:#fff;padding:0 22px;font:600 15px var(--body)}

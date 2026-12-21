@@ -179,7 +179,7 @@
     var user = {
       canEdit: function () { return Promise.resolve(true); }, isOwner: function () { return Promise.resolve(false); }, can: function () { return Promise.resolve(null); },
       id: function () { return Promise.resolve(S.login); },
-      me: function () { return Promise.resolve({ id: S.login, name: S.name || S.login || '', avatarUrl: S.avatar || 'assets/symbol-red.png', color: '#D52727', email: null, isOwner: false, canEdit: true }); },
+      me: function () { return Promise.resolve({ id: S.login, name: S.name || S.login || '', avatarUrl: S.avatar || 'assets/brand/avanza-symbol-white.png', color: '#D52727', email: null, isOwner: false, canEdit: true }); },
       profiles: function (ids) { var o = {}; [].concat(ids).forEach(function (i) { o[i] = { id: i, name: i || '', avatarUrl: '', color: '#888', email: null, isMe: i === S.login, guest: false, roles: null }; }); return Promise.resolve(o); }
     };
 
