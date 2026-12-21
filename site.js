@@ -10,6 +10,8 @@
 
   /* ---------- preloader (home) ---------- */
   var loader = $('.loader');
+  if (loader && root.classList.contains('no-loader')) { loader.parentNode.removeChild(loader); loader = null; }
+  try { sessionStorage.setItem('avz-l', '1'); } catch (e) {}
   if (loader) {
     var n = $('.count b', loader), bar = $('.bar i', loader), v = 0, done = false;
     var finish = function () { if (done) return; done = true; n.textContent = '100'; bar.style.width = '100%'; setTimeout(function () { loader.classList.add('done'); d.body.classList.add('loaded'); kick(); }, 250); };
@@ -51,9 +53,33 @@
   w.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- mobile menu ---------- */
-  var burger = $('.burger');
-  if (burger) burger.addEventListener('click', function () { var o = d.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  $$('.menu a').forEach(function (a) { a.addEventListener('click', function () { d.body.classList.remove('menu-open'); }); });
+  var burger = $('.burger'), menu = $('.menu');
+  var setMenu = function (o) {
+    d.body.classList.toggle('menu-open', o); root.classList.toggle('menu-lock', o);
+    if (burger) { burger.setAttribute('aria-expanded', o ? 'true' : 'false'); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+    if (menu) menu.setAttribute('aria-hidden', o ? 'false' : 'true');
+  };
+  if (burger) burger.addEventListener('click', function () { setMenu(!d.body.classList.contains('menu-open')); });
+  $$('.menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.body.classList.contains('menu-open')) { setMenu(false); if (burger) burger.focus(); } });
+  w.addEventListener('pageshow', function () { setMenu(false); });
+
+  /* ---------- swipe carousels (phones): page dots that follow the finger ---------- */
+  var phone = w.matchMedia('(max-width: 760px)');
+  $$('.hscroll .cards,.steps4,.partners2,.feats,.pillars,.svc-grid,.duo,.posts[data-journal="home"],.posts-3').forEach(function (sc) {
+    var items = [].slice.call(sc.children); if (items.length < 2) return;
+    var dots = d.createElement('div'); dots.className = 'swipe-dots'; dots.setAttribute('aria-hidden', 'true');
+    items.forEach(function () { dots.appendChild(d.createElement('i')); });
+    sc.parentNode.insertBefore(dots, sc.nextSibling);
+    var set = function () {
+      if (!phone.matches) return;
+      var first = items[0].getBoundingClientRect().left, step = items.length > 1 ? (items[1].getBoundingClientRect().left - first) : 1;
+      var k = Math.round((sc.scrollLeft) / Math.max(step, 1)); if (sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4) k = items.length - 1;
+      [].forEach.call(dots.children, function (dt, j) { dt.classList.toggle('on', j === k); });
+    };
+    var raf2 = 0; sc.addEventListener('scroll', function () { if (!raf2) raf2 = requestAnimationFrame(function () { raf2 = 0; set(); }); }, { passive: true });
+    set(); w.addEventListener('resize', set);
+  });
 
   /* ---------- custom cursor + magnetic buttons ---------- */
   if (fine && !reduce) {
@@ -138,6 +164,8 @@
           if (cv._stage) return; var st = make(cv, { maxDpr: innerWidth < 760 ? 1.5 : 1.75 }); cv._stage = st; var host = cv.closest('.hero,.chapter'); host._stage = st;
           st.frame(0.016); cv.classList.add('ready');
           var vis = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) st.start(); else st.stop(); }); }, { threshold: 0 }); vis.observe(host);
+          d.addEventListener('visibilitychange', function () { if (d.hidden) st.stop(); });
+          st.onGiveUp = function () { cv.classList.remove('ready'); vis.disconnect(); };
         };
         if (cv.getAttribute('data-stage') === 'tennis') boot();
         else { var pre = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pre.disconnect(); setTimeout(boot, 50); } }, { rootMargin: '600px 0px' }); pre.observe(cv); }

@@ -198,6 +198,15 @@ def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots
 <link rel="canonical" href="{canon}">
 {"".join(f'<link rel="alternate" hreflang="{hl}" href="{url(af)}">' for hl, af in (alts or [("en-us", f), ("x-default", f)]))}
 <meta name="theme-color" content="#0A0A0B">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Avanza">
+<meta name="application-name" content="Avanza Sports">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{{if(sessionStorage.getItem('avz-l'))document.documentElement.classList.add('no-loader')}}catch(e){{}}</script>
 <meta name="author" content="Avanza Sports">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avanza Sports">
@@ -224,6 +233,26 @@ def head(f, title, desc, graph, og_img="og-image.jpg", preload_hero=None, robots
 <script type="application/ld+json">{ld}</script>
 </head>'''
 
+TAB_ICONS = {
+    "home": '<path d="M3.5 10.5 12 3.8l8.5 6.7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
+    "soccer": '<circle cx="12" cy="12" r="9"/><path d="m12 7.6 3.1 2.2-1.2 3.7h-3.8l-1.2-3.7zM12 3v4.6M15.1 9.8l4.4-1.4M13.9 13.5l2.7 3.7M10.1 13.5l-2.7 3.7M8.9 9.8 4.5 8.4"/>',
+    "tennis": '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.6c3 3.3 3 9.5 0 12.8M18.3 5.6c-3 3.3-3 9.5 0 12.8"/>',
+    "journal": '<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+    "contact": '<path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+}
+TAB_GROUPS = {
+    "home": {"index.html"},
+    "soccer": {"soccer-camps.html", "real-madrid-foundation.html", "madrid-experience.html", "football-tournaments.html", "es-futbol.html", "summer-camps.html", "faqs.html", "me-recreational-faqs.html"},
+    "tennis": {"tennis-camps.html", "rafa-nadal-academy.html", "padel-camps.html", "avanza-tennis-club.html", "avanza-talent.html", "es-tenis.html"},
+    "journal": {"blog.html", "post.html"},
+    "contact": {"contact.html"},
+}
+TABS = [("home", "index.html", "Home"), ("soccer", "soccer-camps.html", "Soccer"), ("tennis", "tennis-camps.html", "Tennis"), ("journal", "blog.html", "Journal"), ("contact", "contact.html", "Contact")]
+def tabbar(active):
+    cur = next((k for k, g in TAB_GROUPS.items() if active in g), "journal" if active.startswith("journal-") else None)
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_ICONS[k]}</svg><span>{t}</span></a>' for k, h, t in TABS)
+    return f'<nav class="tabbar" aria-label="Quick navigation">{items}</nav>'
+
 def header(active):
     def is_active(h): return h == active or (h == "projects.html" and active in PROJECT_PAGES)
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if is_active(h) else ""}><sup>0{i+1}</sup>{t}</a>' for i, (h, t) in enumerate(NAV))
@@ -238,7 +267,8 @@ def header(active):
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </div></header>
-<div class="menu" id="menu"><nav aria-label="Mobile">{mlinks}</nav><div class="mfoot"><span>info@avanzasports.com</span><span>+1 305-320-9545</span></div></div>'''
+<div class="menu" id="menu" aria-hidden="true"><nav aria-label="Mobile">{mlinks}</nav><div class="mcta"><a class="btn btn-red" href="soccer-camps.html">Soccer camps {ARR}</a><a class="btn btn-ghost" href="tennis-camps.html">Tennis camps</a></div><div class="mfoot"><a href="mailto:info@avanzasports.com">info@avanzasports.com</a><a href="tel:+13053209545">+1 305-320-9545</a></div></div>
+{tabbar(active)}'''
 
 FOOTER = f'''<footer class="site-foot"><div class="wrap">
   <div class="f-grid">
@@ -290,7 +320,7 @@ def crumbs_ld(items, f):
     return {"@type": "BreadcrumbList", "@id": url(f) + "#breadcrumb", "itemListElement": el}
 
 def faq_html(items, title="Questions, answered", eyebrow="FAQ", intro="", dark=False):
-    qs = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}<span class="pm" aria-hidden="true"></span></summary><div class="ans">{a}</div></details>' for i, (q, a) in enumerate(items))
+    qs = "".join(f'<details{" open" if i == 0 else ""}><summary><span class="q">{q}</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">{a}</div></details>' for i, (q, a) in enumerate(items))
     return f'''<section class="sec {'void' if dark else ''}" aria-labelledby="faq-h"><div class="wrap faq">
   <div class="side"><span class="eyebrow">{eyebrow}</span><h2 id="faq-h" class="split">{title}</h2><p class="lead">{intro}</p></div>
   <div class="qa">{qs}</div>
@@ -461,7 +491,7 @@ home = f'''
     <h2 id="ch-t" class="split">Built on the <span class="red">ATP Tour.</span></h2>
     <p class="lead rv">Rafa Nadal Academy camps for juniors and adults, coached by Academy staff with a methodology built on years at the top of the ATP Tour, plus official padel camps and a full week in Mallorca.</p>
     <div class="rv" style="margin-top:30px">{kpis([("52", "Cities"), ("11", "Countries"), ("5,500", "Players / season")], "paper")}</div>
-    <div class="rv" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-dark" href="rafa-nadal-academy.html">Tennis camps {ARR}</a><a class="btn btn-line" href="padel-camps.html">Padel camps</a></div>
+    <div class="rv btn-row" style="margin-top:34px"><a class="btn btn-dark" href="rafa-nadal-academy.html">Tennis camps {ARR}</a><a class="btn btn-line" href="padel-camps.html">Padel camps</a></div>
   </div>
   <figure class="t-a rv-img">{img("junior-girl.jpg", "Junior player hitting a forehand at a Rafa Nadal Academy camp")}<span class="tag-chip">Junior camps</span></figure>
   <div class="t-b"><figure class="rv-img">{img("serve-academy.jpg", "Player serving at the Rafa Nadal Academy in Mallorca")}<span class="tag-chip">Mallorca</span></figure><figure class="rv-img">{img("padel-woman.jpg", "Padel player at a Rafa Nadal Academy padel camp")}<span class="tag-chip">Padel</span></figure></div>
@@ -473,7 +503,7 @@ home += f'''
 <section class="hscroll" aria-labelledby="proj-h"><div class="pin">
   <div class="track">
     <div class="intro"><span class="eyebrow">Our projects</span><h2 id="proj-h" class="split">Six ways we bring sport to life</h2><p class="lead">Camps, experiences, tournaments and talent programs built with two of the most powerful brands in sport.</p><a class="link" href="projects.html" style="margin-top:26px;align-self:flex-start">All projects {ARR}</a></div>
-    {pcards}
+    <div class="cards" data-swipe>{pcards}</div>
   </div>
   <div class="hint" aria-hidden="true"><span>Drag the season</span><span class="bar"><i></i></span><span>06 projects</span></div>
 </div></section>
@@ -627,7 +657,7 @@ rmf = phero("real-madrid-foundation.html", [("Home", "index.html"), ("Projects",
   <div><span class="eyebrow">Soccer camps</span><h2 class="split">Skills, character and a <span class="red">passion for the game</span></h2>
     <p class="lead rv">The program runs in 59 cities across seven countries and reaches more than 6,500 players every season.</p>
     <ul class="checks rv"><li>Real Madrid Foundation methodology</li><li>Real Madrid Foundation coaches</li><li>Reduced groups</li><li>State-of-the-art facilities</li></ul>
-    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-red" href="soccer-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rmfclinicsusa.com">Register (USA)</a><a class="btn btn-line" href="https://frmclinicsmexico.com">Mexico</a><a class="btn btn-line" href="https://frmclinicsavanza.com">Latin America</a></div></div>
+    <div class="rv btn-row" style="margin-top:32px"><a class="btn btn-red" href="soccer-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rmfclinicsusa.com">Register (USA)</a><a class="btn btn-line" href="https://frmclinicsmexico.com">Mexico</a><a class="btn btn-line" href="https://frmclinicsavanza.com">Latin America</a></div></div>
   <figure class="media rv-img">{img("rmf-coach.jpg", "Real Madrid Foundation coach with young players")}</figure>
 </div></section>
 <section class="sec stone"><div class="wrap">
@@ -681,7 +711,7 @@ rna = phero("rafa-nadal-academy.html", [("Home", "index.html"), ("Projects", "pr
   <div><span class="eyebrow">Tennis camps</span><h2 class="split">The methodology, <span class="red">close to home</span></h2>
     <p class="lead rv">Camps are run by Rafa Nadal Academy coaches, with a training methodology based on years at the top of the ATP circuit.</p>
     <ul class="checks rv"><li>Junior camps (8&ndash;17)</li><li>Adult camps</li><li>Worldwide recognised methodology</li><li>Spanish coaches</li><li>Full-week training scholarship for Mallorca</li></ul>
-    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-red" href="tennis-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rafanadalacademycampusa.com">Register</a></div></div>
+    <div class="rv btn-row" style="margin-top:32px"><a class="btn btn-red" href="tennis-camps.html">2027 dates in the USA {ARR}</a><a class="btn btn-line" href="https://rafanadalacademycampusa.com">Register</a></div></div>
   <figure class="media tall rv-img">{img("junior-forehand.jpg", "Junior player hitting a forehand")}</figure>
 </div></section>
 <section class="sec stone"><div class="wrap">
@@ -1220,6 +1250,13 @@ Allow: /
 Sitemap: {SITE}/sitemap.xml
 """
 open(os.path.join(DEST, "robots.txt"), "w").write(robots)
+open(os.path.join(DEST, "manifest.webmanifest"), "w").write(json.dumps({
+    "name": "Avanza Sports", "short_name": "Avanza", "description": "Real Madrid Foundation soccer camps and Rafa Nadal Academy tennis camps.",
+    "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0A0A0B", "theme_color": "#0A0A0B", "lang": "en-US",
+    "icons": [{"src": "assets/brand/app-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/brand/app-512.png", "sizes": "512x512", "type": "image/png"},
+              {"src": "assets/brand/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+    "shortcuts": [{"name": "Soccer camps", "url": "soccer-camps/"}, {"name": "Tennis camps", "url": "tennis-camps/"}, {"name": "Contact", "url": "contact/"}]
+}, indent=1))
 prio = {"index.html": "1.0", "soccer-camps.html": "1.0", "tennis-camps.html": "1.0", "summer-camps.html": "0.9", "madrid-experience.html": "0.8", "real-madrid-foundation.html": "0.9", "rafa-nadal-academy.html": "0.9", "es-futbol.html": "0.8", "es-tenis.html": "0.8", "what-we-do.html": "0.8", "about.html": "0.8", "facts.html": "0.8"}
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for f in PAGES:

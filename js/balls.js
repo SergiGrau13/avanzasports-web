@@ -791,11 +791,14 @@ class Stage {
     if (this.onSized) this.onSized(W, H);
   }
   start() {
-    if (this.running) return; this.running = true; this.clock.getDelta();
+    if (this.running || this.dead) return; this.running = true; this.clock.getDelta();
     const loop = () => {
       if (!this.running) return; this.raf = requestAnimationFrame(loop);
       const dt = this.clock.getDelta(); this.frame(Math.min(dt, 0.05));
-      const pf = this.perf; pf.n++; if (pf.n > 40) { pf.acc += dt; if (pf.n === 130) { const avg = pf.acc / 90; if (avg > 0.028 && this.dpr > 1.01) { this.dpr = Math.max(1, this.dpr - 0.25); this.resize(); } pf.n = 0; pf.acc = 0; } }
+      const pf = this.perf; pf.n++; if (pf.n > 40) { pf.acc += dt; if (pf.n === 130) { const avg = pf.acc / 90;
+        if (avg > 0.028 && this.dpr > 1.01) { this.dpr = Math.max(1, this.dpr - 0.25); this.resize(); }
+        else if (avg > 0.05) { pf.slow = (pf.slow || 0) + 1; if (pf.slow >= 2) { this.dead = true; this.stop(); if (this.onGiveUp) this.onGiveUp(); return; } }
+        pf.n = 0; pf.acc = 0; } }
     };
     loop();
   }
